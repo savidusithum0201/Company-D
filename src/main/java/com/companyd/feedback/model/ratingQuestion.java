@@ -1,4 +1,4 @@
-package model;
+package com.mycompany.viva;
 
 public class RatingQuestion extends Question {
 
