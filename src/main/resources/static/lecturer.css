@@ -1,0 +1,75 @@
+*{box-sizing:border-box}
+:root{--green:#116b54;--ink:#163b33;--muted:#5f746e;--line:#dce7e1}
+body{margin:0;background:#f4f8f5;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+.wrap{width:min(1120px,92%);margin:auto}
+header{background:#103e35;color:white}
+.top,.brand,nav,.intro{display:flex;align-items:center}
+.top{gap:52px;min-height:74px}
+.brand{gap:12px;font-size:20px;font-weight:650;letter-spacing:-.5px}
+.brand strong{display:grid;place-items:center;background:#c4f0ce;color:#103e35;width:39px;height:39px;border-radius:12px;font-size:17px}
+nav{gap:28px}
+a{color:inherit;text-decoration:none}
+nav a{color:#deeee6;padding:10px 0;font-size:14px}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.role{margin-left:auto;border:1px solid #ffffff55;border-radius:20px;padding:5px 16px;font-size:13px}
+main { padding-bottom: 40px; }
+.intro, .actions, .filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.intro { justify-content: space-between; padding: 36px 0 24px; }
+.eyebrow { color: var(--green); text-transform: uppercase; letter-spacing: 1.5px; font-size: 12px; font-weight: 700; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(28px,4vw,38px); letter-spacing: -1px; }
+h2 { font-size: 18px; }
+p, .empty, td { color: var(--muted); font-size: 14px; }
+p { margin-top: 5px; }
+section, details { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 22px; min-width: 0; }
+.filters, details, .cards, .charts { margin-bottom: 18px; }
+.filters { gap: 20px; align-items: end; }
+label { flex: 1 1 200px; font-size: 14px; font-weight: 600; }
+button, select { padding: 11px 16px; border: 1px solid #cadbd3; border-radius: 9px; font: inherit; color: #50685e; background: #f6faf8; }
+select { display: block; width: 100%; margin-top: 6px; font-weight: 400; }
+:disabled { cursor: not-allowed; opacity: 1; }
+button:last-child { background: #dcebe4; }
+#report-status { align-self: center; background: #eef5f1; border-radius: 20px; padding: 6px 13px; }
+.cards, .charts { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.cards h2 { font-size: 14px; font-weight: 500; color: var(--muted); }
+output { display: block; font-size: 32px; color: var(--green); font-weight: 600; }
+.charts { grid-template-columns: 1.4fr 1fr; }
+.empty { display: grid; place-items: center; min-height: 145px; background: #f6faf8; border-radius: 10px; margin-top: 18px; }
+summary { cursor: pointer; font-weight: 600; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { padding: 10px; border-top: 1px solid var(--line); text-align: center; }
+th:first-child { text-align: left; }
+@media (max-width: 740px) {
+  .top { flex-wrap: wrap; gap: 12px; padding: 12px 0; }
+  nav { order: 3; width: 100%; gap: 20px; }
+  .cards, .charts { grid-template-columns: 1fr; gap: 10px; }
+  .cards section { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; }
+  .intro { padding: 20px 0; }
+  .filters { flex-direction: column; align-items: stretch; }
+  label { flex: auto; }
+  button { font-size: 14px; padding: 10px; }
+}
+button:enabled,select:enabled{cursor:pointer}
+button:enabled:last-child{background:var(--green);color:white}
+button:enabled:hover{outline:2px solid var(--green)}
+#report-status{max-width:32ch}
+.plot{padding-top:14px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 32% 52px;gap:10px;align-items:center;margin:13px 0;font-size:14px;overflow-wrap:anywhere}
+.bar strong{text-align:right;font-variant-numeric:tabular-nums}
+progress{width:100%;height:14px;accent-color:var(--green)}
+blockquote{margin:14px 0 0;padding:10px 14px;background:#f2f8f4;border-left:3px solid #75b997;overflow-wrap:anywhere}
+@media print{
+  header,.actions,details:not([open]){display:none}
+  body{background:white}
+  section,tr,blockquote{break-inside:avoid}
+  .filters{display:block}
+  .filters label{display:none}
+  #report-status{max-width:none}
+  .charts{display:block}
+}
