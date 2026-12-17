@@ -1,4 +1,4 @@
-package model;
+package com.mycompany.viva;
 
 import java.util.ArrayList;
 
