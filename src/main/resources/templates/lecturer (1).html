@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecturer panel | Company-D</title>
+  <link rel="stylesheet" href="css/lecturer.css">
+  <script src="js/lecturer.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div class="brand"><strong>CD</strong> Company-D</div>
+      <nav aria-label="Lecturer navigation">
+        <a href="#overview">Overview</a>
+        <a href="#ratings">Ratings</a>
+        <a href="#comments">Comments</a>
+      </nav>
+      <div class="role">Lecturer</div>
+    </div>
+  </header>
+  <main class="wrap" id="overview">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">Faculty of Engineering</div>
+        <h1>Student feedback</h1>
+      </div>
+      <!-- Enable exports when an approved report is available. -->
+      <div class="actions">
+        <button type="button" id="csv" disabled>Export CSV</button>
+        <button type="button" id="pdf" disabled>Print / Save PDF</button>
+      </div>
+    </div>
+    <section class="filters" aria-label="Report selection">
+      <!-- Populate with modules and sessions available to the signed-in lecturer. -->
+      <label>Module
+        <select id="module" name="moduleId" disabled>
+          <option value="">Select module</option>
+        </select>
+      </label>
+      <label>Feedback session
+        <select id="session" name="sessionId" disabled>
+          <option value="">Select session</option>
+        </select>
+      </label>
+      <p id="report-status" role="status">Waiting for reports</p>
+    </section>
+    <div class="cards">
+      <section><h2>Responses</h2><output id="response-count">—</output></section>
+      <section><h2>Response rate</h2><output id="response-rate">—</output></section>
+      <section><h2>Mean teaching rating</h2><output id="mean-rating">—</output></section>
+    </div>
+    <div class="charts" id="ratings">
+      <section>
+        <h2>Teaching performance</h2>
+        <p>Average by question · 1 is best</p>
+        <div class="empty" id="question-averages">No ratings available</div>
+      </section>
+      <section>
+        <h2>Rating distribution</h2>
+        <p>Responses by rating from 1 to 5</p>
+        <div class="empty" id="rating-distribution">No distribution available</div>
+      </section>
+    </div>
+    <details>
+      <summary>Response counts by question</summary>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Question</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+          <tbody id="question-results">
+            <tr><td colspan="6">No results available</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <section id="comments">
+      <h2>Anonymous comments</h2>
+      <div id="comment-list"><p>No comments available</p></div>
+    </section>
+  </main>
+</body>
+</html>
