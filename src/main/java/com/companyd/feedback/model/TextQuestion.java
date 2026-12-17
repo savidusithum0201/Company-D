@@ -1,21 +1,22 @@
-package model;
+package com.mycompany.viva;
 
 public class TextQuestion extends Question {
 
     private final int maxLength = 500;
 
-    public TextQuestion(int questionId, String questionText,
-                        boolean required) {
-        super(questionId, questionText, required);
-    }
+public TextQuestion(String questionId, String prompt,
+                    boolean mandatory) {
+
+    super(questionId, prompt, mandatory);
+}
 
     public int getMaxLength() {
         return maxLength;
     }
 
     @Override
-    public boolean validateAnswer(String answer) {
-
+public boolean validate(Answer answer) {
+    
         if (answer == null || answer.isBlank()) {
             return !isRequired();
         }
