@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Staff sign in | Company-D</title>
+  <link rel="stylesheet" href="css/login.css">
+  <script src="js/login.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="brand" aria-label="Company-D Student Feedback System">
+      <div class="logo"><strong>CD</strong>Company-D</div>
+      <div class="title">
+        <p>Faculty of Engineering</p>
+        <h1>Student Feedback <br>System</h1>
+      </div>
+      <div class="art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+    <section class="panel">
+      <h2>Staff sign in</h2>
+      <p>For administrators, lecturers and the Dean.</p>
+      <form action="login" method="post" id="login-form">
+        <label for="username">Staff username</label>
+        <input id="username" name="username" autocomplete="username" required>
+        <label for="password">Password</label>
+        <div class="password">
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button id="show" type="button" aria-controls="password">Show</button>
+        </div>
+        <input type="hidden" id="csrf" disabled>
+        <p id="notice" role="status" aria-live="polite"></p>
+        <noscript>Enable JavaScript to sign in.</noscript>
+        <button type="submit" id="submit" disabled>Sign in</button>
+        <button type="button" id="retry" hidden>Retry connection</button>
+      </form>
+      <aside><b>Submitting student feedback?</b><br>Open your session link or scan the QR code. No staff account is needed.</aside>
+    </section>
+  </main>
+</body>
+</html>
