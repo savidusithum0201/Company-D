@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLIIT Feedback System - Admin Panel</title>
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>SLIIT Feedback Admin Panel</h1>
+        <p>Manage modules, lecturers (LICs), feedback sessions, questions, and report delivery.</p>
+        <span class="role-badge">Administrator • Group D2</span>
+    </header>
+
+    <!-- QUICK NAVIGATION -->
+    <nav class="admin-nav">
+        <a href="#modules">Modules &amp; LICs</a>
+        <a href="#sessions">Session Schedule</a>
+        <a href="#questions">Question Set</a>
+        <a href="#access-codes">Access Codes / QR</a>
+        <a href="#reports">Reports &amp; Email Status</a>
+    </nav>
+
+    <!-- SUMMARY STATS -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">4</div>
+            <div class="stat-label">Active Modules</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">2</div>
+            <div class="stat-label">Open Sessions</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">1</div>
+            <div class="stat-label">Rejected / Pending</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">5</div>
+            <div class="stat-label">Min. Response Threshold</div>
+        </div>
+    </div>
+
+    <!-- SECTION 1: MANAGE MODULES & LECTURERS (FR7, FR10) -->
+    <section class="section" id="modules">
+        <h2>1. Manage Modules &amp; Lecturers (LICs)</h2>
+        <p class="section-description">
+            Add or update modules, semester details, enrolment counts, and Lecturer in Charge (LIC) email addresses for automated reporting.
+        </p>
+
+        <div class="card">
+            <h3>Add / Update Module &amp; LIC</h3>
+            <form id="moduleForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="moduleCode">Module Code</label>
+                        <input type="text" id="moduleCode" name="moduleCode" placeholder="e.g., EC2493" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="moduleName">Module Name</label>
+                        <input type="text" id="moduleName" name="moduleName" placeholder="e.g., Object Oriented Programming" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="semester">Semester</label>
+                        <select id="semester" name="semester" required>
+                            <option value="">Select Semester</option>
+                            <option value="Y1S1">Year 1 Semester 1</option>
+                            <option value="Y1S2">Year 1 Semester 2</option>
+                            <option value="Y2S1">Year 2 Semester 1</option>
+                            <option value="Y2S2">Year 2 Semester 2</option>
+                            <option value="Y3S1">Year 3 Semester 1</option>
+                            <option value="Y3S2">Year 3 Semester 2</option>
+                            <option value="Y4S1">Year 4 Semester 1</option>
+                            <option value="Y4S2">Year 4 Semester 2</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="enrolment">Enrolled Students</label>
+                        <input type="number" id="enrolment" name="enrolment" min="1" placeholder="e.g., 120" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="licName">Lecturer in Charge (LIC) Name</label>
+                        <input type="text" id="licName" name="licName" placeholder="e.g., Dr. A. Perera" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="licEmail">LIC Email Address</label>
+                        <input type="email" id="licEmail" name="licEmail" placeholder="e.g., a.perera@sliit.lk" required>
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button type="submit" class="submit-btn">Save Module &amp; LIC</button>
+                    <button type="reset" class="secondary-btn">Clear</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Module Name</th>
+                        <th>Semester</th>
+                        <th>Enrolment</th>
+                        <th>LIC Name</th>
+                        <th>LIC Email</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>EC2493</td>
+                        <td>Object Oriented Programming</td>
+                        <td>Y2S1</td>
+                        <td>120</td>
+                        <td>Dr. A. Perera</td>
+                        <td>a.perera@sliit.lk</td>
+                        <td>
+                            <button type="button" class="small-btn outline">Edit</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECTION 2: FEEDBACK SESSION SCHEDULING (FR7, FR9, FR15) -->
+    <section class="section" id="sessions">
+        <h2>2. Schedule Feedback Sessions</h2>
+        <p class="section-description">
+            Set open and close dates for each module's feedback window and configure the minimum response threshold to protect anonymity.
+        </p>
+
+        <div class="card">
+            <h3>Create / Schedule Session</h3>
+            <form id="sessionForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sessionModule">Module &amp; LIC</label>
+                        <select id="sessionModule" name="sessionModule" required>
+                            <option value="">Select Module</option>
+                            <option value="EC2493">EC2493 – Object Oriented Programming</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="minResponses">Min. Response Threshold (Anonymity Rule)</label>
+                        <input type="number" id="minResponses" name="minResponses" min="1" value="5" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="openDate">Open Date</label>
+                        <input type="date" id="openDate" name="openDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="closeDate">Close Date</label>
+                        <input type="date" id="closeDate" name="closeDate" required>
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button type="submit" class="submit-btn">Schedule Session</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Session ID</th>
+                        <th>Module</th>
+                        <th>Open Date</th>
+                        <th>Close Date</th>
+                        <th>Responses</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SES-2026-01</td>
+                        <td>EC2493</td>
+                        <td>2026-12-10</td>
+                        <td>2026-12-20</td>
+                        <td>42 / 120</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td>
+                            <button type="button" class="danger-btn">Close Session</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECTION 3: QUESTION SET MANAGEMENT (FR8) -->
+    <section class="section" id="questions">
+        <h2>3. Manage Question Set</h2>
+        <p class="section-description">
+            Add, edit, or deactivate feedback questions and assign them to a session.
+        </p>
+
+        <div class="card">
+            <h3>Add New Question</h3>
+            <form id="questionForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="questionSection">Section</label>
+                        <select id="questionSection" name="questionSection" required>
+                            <option value="General">General Information</option>
+                            <option value="Part A">Part A (Lecturer Evaluation)</option>
+                            <option value="Part B">Part B (Organization &amp; Delivery)</option>
+                            <option value="Module">Module Evaluation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="questionType">Question Type</label>
+                        <select id="questionType" name="questionType" required>
+                            <option value="RATING">Rating Scale (1–5)</option>
+                            <option value="MCQ">Multiple Choice</option>
+                            <option value="YES_NO">Yes / No</option>
+                            <option value="TEXT">Free Text</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="questionText">Question Text</label>
+                    <textarea id="questionText" name="questionText" rows="3" placeholder="Enter the feedback question..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="assignSession">Assign to Session</label>
+                        <select id="assignSession" name="assignSession" required>
+                            <option value="SES-2026-01">SES-2026-01 (EC2493)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Requirement</label>
+                        <label class="checkbox-inline">
+                            <input type="checkbox" id="isMandatory" name="isMandatory" checked>
+                            Mandatory question
+                        </label>
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button type="submit" class="submit-btn">Add Question</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Section</th>
+                        <th>Question</th>
+                        <th>Type</th>
+                        <th>Required</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>A1</td>
+                        <td>Part A</td>
+                        <td>Explanations given by the lecturer</td>
+                        <td>Rating (1–5)</td>
+                        <td>Yes</td>
+                        <td><span class="badge badge-open">Active</span></td>
+                        <td>
+                            <button type="button" class="small-btn outline">Edit</button>
+                            <button type="button" class="danger-btn">Deactivate</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECTION 4: ACCESS CODES & QR GENERATION (FR9) -->
+    <section class="section" id="access-codes">
+        <h2>4. Generate Access Codes &amp; QR Code</h2>
+        <p class="section-description">
+            Generate single-use anonymous access codes and a shareable QR code for a feedback session. Codes are stored separately from responses.
+        </p>
+
+        <div class="card">
+            <div class="qr-grid">
+                <form id="codeForm">
+                    <div class="form-group">
+                        <label for="codeSession">Select Session</label>
+                        <select id="codeSession" name="codeSession" required>
+                            <option value="SES-2026-01">SES-2026-01 – EC2493</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="codeCount">Number of Single-Use Access Codes</label>
+                        <input type="number" id="codeCount" name="codeCount" min="1" value="120" required>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="submit" class="submit-btn">Generate Codes &amp; QR</button>
+                        <button type="button" class="secondary-btn">Export CSV</button>
+                    </div>
+                </form>
+
+                <div class="qr-preview">
+                    <strong>QR Code Preview</strong><br><br>
+                    Select a session and click<br>"Generate Codes &amp; QR"
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: REPORTS & EMAIL DELIVERY STATUS (FR18, FR22) -->
+    <section class="section" id="reports">
+        <h2>5. Report &amp; Email Delivery Status</h2>
+        <p class="section-description">
+            Track Dean approval status, review rejection comments, and monitor automated email delivery to LICs.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Report File</th>
+                        <th>Module</th>
+                        <th>Approval Status</th>
+                        <th>Dean Comment</th>
+                        <th>Email Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>EC2493_Y2S1_Report.pdf</td>
+                        <td>EC2493</td>
+                        <td><span class="badge badge-approved">Approved</span></td>
+                        <td>—</td>
+                        <td><span class="badge badge-sent">Sent</span></td>
+                        <td>
+                            <button type="button" class="small-btn outline">View</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>EC2410_Y2S1_Report.pdf</td>
+                        <td>EC2410</td>
+                        <td><span class="badge badge-rejected">Rejected</span></td>
+                        <td>Check summary chart scale</td>
+                        <td><span class="badge badge-draft">Not Sent</span></td>
+                        <td>
+                            <button type="button" class="small-btn">Resubmit</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <p class="privacy-note">
+        Anonymity Protection Active: Student identities, IP addresses, and access codes are never linked to submitted responses.
+    </p>
+
+</div>
+
+</body>
+</html>
