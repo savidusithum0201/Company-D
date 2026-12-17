@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SLIIT Student Feedback Form</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1>SLIIT Anonymous Student Feedback Form</h1>
+        <p>Your evaluations and comments help us improve our courses.</p>
+        <span class="anonymous">Anonymous Submission</span>
+    </header>
+
+    
+    <form id="feedbackForm">
+
+        <!-- GENERAL INFORMATION -->
+        <section class="section">
+
+            <h2>General Information</h2>
+
+            <div class="form-group">
+                <label for="module">Module Name / Code</label>
+                <select id="module" name="moduleId" required>
+                    <option value="">Select Module</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="lecturer">Lecturer's Name</label>
+                <select id="lecturer" name="lecturerId" required>
+                    <option value="">Select Lecturer</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <!-- Attendance -->
+            <div class="question">
+                <h3>Your attendance for this module</h3>
+
+                <div class="options">
+                    <label><input type="radio" name="attendance" value="90%" required> 90%</label>
+                    <label><input type="radio" name="attendance" value="70-89%"> 70–89%</label>
+                    <label><input type="radio" name="attendance" value="50-69%"> 50–69%</label>
+                    <label><input type="radio" name="attendance" value="20-49%"> 20–49%</label>
+                    <label><input type="radio" name="attendance" value="Below 20%"> Below 20%</label>
+                </div>
+            </div>
+
+            <!-- Expected Grade -->
+            <div class="question">
+                <h3>Your expected grade in this unit</h3>
+
+                <div class="options">
+                    <label><input type="radio" name="grade" value="A" required> A</label>
+                    <label><input type="radio" name="grade" value="B"> B</label>
+                    <label><input type="radio" name="grade" value="C"> C</label>
+                    <label><input type="radio" name="grade" value="D"> D</label>
+                    <label><input type="radio" name="grade" value="F"> F</label>
+                </div>
+            </div>
+
+            <!-- Workload -->
+            <div class="question">
+                <h3>The workload of the subject was</h3>
+
+                <div class="options">
+                    <label><input type="radio" name="workload" value="Too light" required> Too light</label>
+                    <label><input type="radio" name="workload" value="Appropriate"> Appropriate</label>
+                    <label><input type="radio" name="workload" value="Too heavy"> Too heavy</label>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- PART A -->
+        <section class="section">
+
+            <h2>Part A </h2>
+
+            <p class="section-description">
+                Write/select the number of the most suitable comment for each question.
+            </p>
+
+            <!-- QUESTION 1 -->
+            <div class="question">
+                <h3>1. Explanations given by the lecturer</h3>
+
+                <label class="answer-option">
+                    <input type="radio" name="A1" value="1" required>
+                    1) Explains the concepts and relates to practical aspects whenever applicable
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A1" value="2">
+                    2) Explains the concepts well but does not relate to practical aspects
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A1" value="3">
+                    3) Explanations are understandable
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A1" value="4">
+                    4) Explanations are poor but an overall idea about the concept is given
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A1" value="5">
+                    5) Explanations are poor and does not relate to the concept
+                </label>
+            </div>
+
+
+            <!-- QUESTION 2 -->
+            <div class="question">
+                <h3>2. Conducts sessions in an organized and well planned manner</h3>
+
+                <label class="answer-option">
+                    <input type="radio" name="A2" value="1" required>
+                    1) All the sessions are well organized and well planned
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A2" value="2">
+                    2) Individual sessions are well organized but have no relationship with each other
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A2" value="3">
+                    3) Sessions are organized and planned in a reasonable manner
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A2" value="4">
+                    4) Some of the sessions are organized and planned in a reasonable manner
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A2" value="5">
+                    5) Always sessions are not organized or planned
+                </label>
+            </div>
+
+
+            <!-- QUESTION 3 -->
+            <div class="question">
+                <h3>3. Makes students interested and motivated</h3>
+
+                <label class="answer-option">
+                    <input type="radio" name="A3" value="1" required>
+                    1) I became highly motivated and fascinated with the subject area
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A3" value="2">
+                    2) Became interested in the subject and was motivated to learn more
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A3" value="3">
+                    3) Created some interest in the subject and was motivated to some extent
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A3" value="4">
+                    4) Marginally motivated and created only a little interest in the subject
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A3" value="5">
+                    5) I felt frustrated with the subject; no motivation at all to learn
+                </label>
+            </div>
+
+
+            <!-- QUESTION 4 -->
+            <div class="question">
+                <h3>4. Encourages student participation and gives effective feedback</h3>
+
+                <label class="answer-option">
+                    <input type="radio" name="A4" value="1" required>
+                    1) Always encouraged me to participate and gave an effective feedback
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A4" value="2">
+                    2) Sometimes encouraged me for participation and gave an effective feedback
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A4" value="3">
+                    3) Sometimes encouraged me for participation but a poor feedback is given
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A4" value="4">
+                    4) Never encouraged me to participate but gave feedback when requested
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A4" value="5">
+                    5) Neither encouraged me to participate nor gave feedback
+                </label>
+            </div>
+
+
+            <!-- QUESTION 5 -->
+            <div class="question">
+                <h3>5. Responds to students' questions clearly and thoroughly</h3>
+
+                <label class="answer-option">
+                    <input type="radio" name="A5" value="1" required>
+                    1) Always answers student's questions in the class
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A5" value="2">
+                    2) Sometimes answers student's questions in the class
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A5" value="3">
+                    3) Does not answer student's questions in the class, but responds later
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A5" value="4">
+                    4) Sometimes answers student's questions in the class, sometimes responds later
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A5" value="5">
+                    5) Does not answer student's questions at all
+                </label>
+            </div>
+
+
+            <!-- QUESTION 6 -->
+            <div class="question">
+                <h3>6. Allocates time for student consultation</h3>
+
+                <label class="answer-option">
+                    <input type="radio" name="A6" value="1" required>
+                    1) Available during the hours indicated in the unit outline or by prior appointment
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A6" value="2">
+                    2) Available only during the hours indicated in the unit outline
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A6" value="3">
+                    3) Available by prior appointment but mostly not available during the indicated hours
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A6" value="4">
+                    4) Not available most of the time
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A6" value="5">
+                    5) Not at all available for student consultation
+                </label>
+            </div>
+
+
+            <!-- QUESTION 7 -->
+            <div class="question">
+                <h3>7. Provides guidance about the subject and shares additional knowledge</h3>
+
+                <label class="answer-option">
+                    <input type="radio" name="A7" value="1" required>
+                    1) Always shares additional knowledge and guides on improving knowledge
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A7" value="2">
+                    2) Most of the time shares additional knowledge and guides on improving knowledge
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A7" value="3">
+                    3) Once in a while shares additional knowledge and guides on improving knowledge
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A7" value="4">
+                    4) Rarely shares additional knowledge but guides on improving knowledge
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A7" value="5">
+                    5) Very rarely gives guidance and shares additional knowledge
+                </label>
+            </div>
+
+
+            <!-- QUESTION 8 -->
+            <div class="question">
+                <h3>8. Comes to class on time</h3>
+
+                <label class="answer-option">
+                    <input type="radio" name="A8" value="1" required>
+                    1) Always comes to class on time
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A8" value="2">
+                    2) Most of the time comes to class on time
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A8" value="3">
+                    3) Always comes to class within the first 15 minutes
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A8" value="4">
+                    4) Sometimes comes to class on time
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="A8" value="5">
+                    5) Rarely comes to class on time
+                </label>
+            </div>
+
+        </section>
+
+
+        <!-- PART B -->
+        <section class="section">
+
+            <h2>Part B </h2>
+
+            <!-- QUESTION 9 -->
+            <div class="question">
+                <h3>9. Conducts sessions in an organized and well planned manner</h3>
+
+                <div class="yesno-question">
+                    <p>1) An outline of the module sessions are given at the start of the module.</p>
+
+                    <label><input type="radio" name="B9_1" value="Yes" required> Yes</label>
+                    <label><input type="radio" name="B9_1" value="No"> No</label>
+                </div>
+
+                <div class="yesno-question">
+                    <p>2) Each session relates to the previous session and shows how it fits in the module.</p>
+
+                    <label><input type="radio" name="B9_2" value="Yes" required> Yes</label>
+                    <label><input type="radio" name="B9_2" value="No"> No</label>
+                </div>
+            </div>
+
+
+            <!-- QUESTION 10 -->
+            <div class="question">
+                <h3>10. It is easy to understand and follow what the lecturer says</h3>
+
+                <div class="yesno-question">
+                    <p>1) Smooth delivery and uses language that can be easily understood.</p>
+
+                    <label><input type="radio" name="B10_1" value="Yes" required> Yes</label>
+                    <label><input type="radio" name="B10_1" value="No"> No</label>
+                </div>
+
+                <div class="yesno-question">
+                    <p>2) Difficult to understand due to the accent.</p>
+
+                    <label><input type="radio" name="B10_2" value="Yes" required> Yes</label>
+                    <label><input type="radio" name="B10_2" value="No"> No</label>
+                </div>
+
+                <div class="yesno-question">
+                    <p>3) Difficult to understand as the words used are not common.</p>
+
+                    <label><input type="radio" name="B10_3" value="Yes" required> Yes</label>
+                    <label><input type="radio" name="B10_3" value="No"> No</label>
+                </div>
+
+                <div class="yesno-question">
+                    <p>4) Difficult to follow because of the speed in speech.</p>
+
+                    <label><input type="radio" name="B10_4" value="Yes" required> Yes</label>
+                    <label><input type="radio" name="B10_4" value="No"> No</label>
+                </div>
+
+                <div class="yesno-question">
+                    <p>5) Difficult to follow as important points are not re-iterated.</p>
+
+                    <label><input type="radio" name="B10_5" value="Yes" required> Yes</label>
+                    <label><input type="radio" name="B10_5" value="No"> No</label>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <label for="lecturerComments">
+                    Additional comments about the lecturer
+                </label>
+
+                <textarea id="lecturerComments"
+                    name="lecturerComments"
+                    rows="5"
+                    placeholder="Enter additional comments..."></textarea>
+            </div>
+
+        </section>
+
+
+        <!-- MODULE EVALUATION -->
+        <section class="section">
+
+            <h2>Module Evaluation</h2>
+
+            <!-- MODULE QUESTION 1 -->
+            <div class="question">
+                <h3>1. Course materials & assignments are well prepared</h3>
+
+                <label class="answer-option">
+                    <input type="radio" name="M1" value="1" required>
+                    1) Course materials are comprehensive and cover the learning objectives of the unit
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="M1" value="2">
+                    2) Course materials are comprehensive but do not cover all the learning objectives
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="M1" value="3">
+                    3) Course materials give an overall view and touches on the learning objectives
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="M1" value="4">
+                    4) Course materials are incomplete and learning objectives are partially achieved
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="M1" value="5">
+                    5) Course materials are very poor and learning objectives are not at all covered
+                </label>
+            </div>
+
+
+            <!-- MODULE QUESTION 2 -->
+            <div class="question">
+                <h3>2. Tutorial & lab activities are relevant to the lectures</h3>
+
+                <label class="answer-option">
+                    <input type="radio" name="M2" value="1" required>
+                    1) Based on concepts learnt and enhance the practical aspect of the subject
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="M2" value="2">
+                    2) They are based on the concepts learnt but does not enhance practical aspects
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="M2" value="3">
+                    3) Even though they are not directly relevant they are still useful
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="M2" value="4">
+                    4) They are not relevant at all
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="M2" value="5">
+                    5) Not applicable as the module does not have the components
+                </label>
+            </div>
+
+
+            <!-- MODULE QUESTION 3 -->
+            <div class="question">
+                <h3>3. The software/hardware & other resources were available when needed</h3>
+
+                <label class="answer-option">
+                    <input type="radio" name="M3" value="1" required>
+                    1) The resources are available when needed and updated
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="M3" value="2">
+                    2) The resources are available when needed but not updated
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="M3" value="3">
+                    3) The resources are available when needed but not enough
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="M3" value="4">
+                    4) The resources are not available when needed
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="M3" value="5">
+                    5) The resources are not available at all
+                </label>
+            </div>
+
+
+            <div class="form-group">
+                <label for="moduleComments">
+                    Additional comments about the module
+                </label>
+
+                <textarea id="moduleComments"
+                    name="moduleComments"
+                    rows="5"
+                    placeholder="Enter additional comments..."></textarea>
+            </div>
+
+        </section>
+
+
+        <!-- SUBMIT -->
+        <button type="submit" class="submit-btn">
+            Submit
+        </button>
+
+        <p class="privacy-note">
+            Your response is anonymous. Please do not include
+            personally identifying information.
+        </p>
+
+    </form>
+
+</div>
+
+</body>
+</html>
