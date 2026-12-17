@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dean · Report review | Company-D</title>
+  <link rel="stylesheet" href="css/dean.css">
+  <script defer src="js/dean.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><b>CD</b>Company-D</div>
+  <span class="role">Dean</span>
+  <button id="logout" disabled>Sign out</button>
+</div></header>
+<main class="wrap">
+  <div class="row intro">
+    <div><p class="kicker">Faculty of Engineering</p><h1>Feedback reports</h1></div>
+    <button id="reload">↻ &nbsp;Refresh</button>
+  </div>
+  <div class="stats">
+    <div>Pending review<output id="pending">—</output></div>
+    <div>Approved<output id="approved">—</output></div>
+    <div>Rejected<output id="rejected">—</output></div>
+  </div>
+  <p id="message" role="status">Loading reports…</p>
+  <div class="layout">
+    <section>
+      <h2>Report queue</h2>
+      <div class="filters">
+        <input type="search" aria-label="Search reports" placeholder="Module or lecturer" id="search">
+        <select aria-label="Filter by status" id="filter">
+          <option value="">All statuses</option>
+          <option value="PENDING_APPROVAL">Pending</option>
+          <option value="APPROVED">Approved</option>
+          <option value="REJECTED">Rejected</option>
+        </select>
+      </div>
+      <div id="queue"></div>
+    </section>
+    <section>
+      <h2>Report review</h2>
+      <p id="empty">Select a report to see the module details and review its PDF.</p>
+      <div id="review" hidden>
+        <h3 id="title"></h3>
+        <p id="meta"></p>
+        <p id="state"></p>
+        <a id="pdf" target="_blank" rel="noopener">Open report PDF ↗</a>
+        <div id="history" hidden><h3>Dean’s comment</h3><p id="comment"></p></div>
+        <form id="decision">
+          <label for="notes">Review comments</label>
+          <textarea id="notes" rows="5" maxlength="2000" placeholder="Explain any changes needed before approval."></textarea>
+          <small>A comment is required for rejection.</small>
+          <label class="check"><input type="checkbox" id="checked" required> I have reviewed this report.</label>
+          <div class="actions">
+            <button class="primary" value="APPROVED">Approve report</button>
+            <button class="danger" value="REJECTED">Reject report</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+  <noscript>Enable JavaScript to review reports.</noscript>
+</main>
+</body>
+</html>
