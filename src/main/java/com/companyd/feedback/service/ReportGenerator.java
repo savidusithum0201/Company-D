@@ -3,6 +3,7 @@ package com.companyd.feedback;
 import com.lowagie.text.*;
 import com.lowagie.text.pdf.*;
 import java.io.FileOutputStream;
+import com.lowagie.text.Image;
 
 public class ReportGenerator {
 
