@@ -31,7 +31,7 @@ public class FeedbackAnalysisService {
         for (Answer answer : answers) {
 
             try {
-                double rating = Double.parseDouble(answer.getAnswerText());
+                double rating = Double.parseDouble(answer.getAnswerValue());
                 total += rating;
                 count++;
 
