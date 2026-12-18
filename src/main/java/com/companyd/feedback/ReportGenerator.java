@@ -1,49 +1,11 @@
-import com.lowagie.text.*;
-import com.lowagie.text.pdf.*;
-import java.io.FileOutputStream;
+package com.companyd.feedback;
 
-public class ReportGenerator {
+// Confirm these two proposed packages with the analysis and report teammates.
+import com.companyd.feedback.dto.AnalysisResult;
+import com.companyd.feedback.model.FeedbackSession;
+import com.companyd.feedback.model.Report;
 
-    public static void generateReport() {
-
-        try {
-            Document document = new Document();
-
-            PdfWriter.getInstance(
-                document,
-                new FileOutputStream("ProjectReport.pdf")
-            );
-
-            document.open();
-
-            Font titleFont = new Font(
-                Font.HELVETICA,
-                20,
-                Font.BOLD
-            );
-
-            Paragraph title = new Paragraph(
-                "PROJECT REPORT", titleFont
-            );
-
-            title.setAlignment(Element.ALIGN_CENTER);
-            document.add(title);
-
-            document.add(new Paragraph("\n"));
-            document.add(new Paragraph("Project Name: My Project"));
-            document.add(new Paragraph("Student Name: Student"));
-            document.add(new Paragraph("\n"));
-
-            document.add(new Paragraph(
-                "This report contains the project results."
-            ));
-
-            document.close();
-
-            System.out.println("PDF generated successfully!");
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+/** The exact report-generation operation from the G22 UML. */
+public interface ReportGenerator {
+    Report generate(AnalysisResult result, FeedbackSession session);
 }
