@@ -353,14 +353,16 @@ public class ReportGenerator {
                     + "3. Java documentation.\n\n"
                     + "4. [Add other resources actually used].");
 
-            addHeading(document, "18. AI Assistance Declaration");
+           // 16. FEEDBACK PIE CHART
 
-            addText(document,
-                    "AI assistance was used as a learning and development "
-                    + "aid during the project. The specific tools used "
-                    + "and their purposes should be declared accurately "
-                    + "in accordance with the academic integrity "
-                    + "requirements.");
+           addHeading(document, "16. Feedback Pie Chart");
+
+           ChartGenerator chartGenerator = new ChartGenerator();
+
+           byte[] pieChartData = chartGenerator.generateFeedbackPieChart();
+           Image pieChart = Image.getInstance(pieChartData);
+           pieChart.scaleToFit(450, 300);
+           document.add(pieChart);
 
             document.close();
 
