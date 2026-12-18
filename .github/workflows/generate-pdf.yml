@@ -1,0 +1,29 @@
+
+name: Generate Student Feedback PDF
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate-pdf:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build project
+        run: mvn clean package -DskipTests
+
+      - name: Upload generated PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: Student-Feedback-PDF
+          path: Student_Feedback_Report.pdf
