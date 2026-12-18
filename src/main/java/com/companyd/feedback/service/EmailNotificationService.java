@@ -37,8 +37,8 @@ public class EmailNotificationService implements NotificationService {
     }
 
     @Override
-    public void sendApprovedReport(Report report, String recipient)
-            throws EmailDeliveryException {
+        public void sendApprovedReport(Report report, String recipient)
+            throws EmailDeliveryException, ReportNotApprovedException {
 
         //  never email before approval rule
         if (report.getStatus() != ReportStatus.APPROVED) {
