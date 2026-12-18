@@ -1,0 +1,16 @@
+//analyze system requirements and identify user - related entites
+@startuml
+skinparam classAttributeIconSize 0
+title StaffUser & User-Related Entities - Class Diagram
+
+' Staff access
+abstract class StaffUser {
+  -userId: String //encapsulations - private attributes 
+  -name: String
+  -email: String
+  -passwordHash: String 
+  +login(password: String): boolean  //  Abstraction - public method 
+}
+
+ 
+@enduml 
