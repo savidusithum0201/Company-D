@@ -10,6 +10,17 @@ public class Report {
     private String lecturerCode;
     private String filePath;
 
+    private final String reportId = java.util.UUID.randomUUID().toString();
+    private ReportStatus status = ReportStatus.PENDING_APPROVAL;
+
+    public String getReportId() {
+        return reportId;
+    }
+
+    public ReportStatus getStatus() {
+        return status;
+    }
+
     public Report(String moduleCode, String semester,
                   String lecturerCode) {
 
