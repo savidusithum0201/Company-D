@@ -1,0 +1,21 @@
+@startuml
+
+class Module {
+  -moduleCode: String
+  -moduleName: String
+  -level: int
+}
+
+class FeedbackSession {
+  -sessionId: String
+  -semester: String
+  -openDate: LocalDate
+  -closeDate: LocalDate
+  -enrolmentCount: int
+  -status: SessionStatus
+  +isOpen(): boolean
+  +close(): void
+}
+
+
+@enduml
