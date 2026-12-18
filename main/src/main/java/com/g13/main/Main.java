@@ -8,7 +8,6 @@ package com.g13.main;
  *
  * @author Nayanajith
  */
-package com.g13.main;
 
 public class Main {
 
