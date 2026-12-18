@@ -1,28 +1,82 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.companyd.feedback.model;
 
-/**
- *
- * @author Sithum
- */
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "modules")
 public class Module {
-    
-    private int moduleId;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long moduleId;
+
+    @Column(nullable = false, unique = true)
     private String moduleCode;
+
+    @Column(nullable = false)
     private String moduleName;
-    
-    public Module(){ //Constructor
-        
+
+    private int level;
+    private String licName;
+    private String licEmail;
+
+    public Module() {
     }
-    
-    public Module(int moduleId, String moduleCode, String moduleName){
-        
-        this.moduleId = moduleId;
+
+    public Module(String moduleCode, String moduleName,
+                  int level, String licName, String licEmail) {
         this.moduleCode = moduleCode;
         this.moduleName = moduleName;
+        this.level = level;
+        this.licName = licName;
+        this.licEmail = licEmail;
     }
-    
+
+    public Long getModuleId() {
+        return moduleId;
+    }
+
+    public void setModuleId(Long moduleId) {
+        this.moduleId = moduleId;
+    }
+
+    public String getModuleCode() {
+        return moduleCode;
+    }
+
+    public void setModuleCode(String moduleCode) {
+        this.moduleCode = moduleCode;
+    }
+
+    public String getModuleName() {
+        return moduleName;
+    }
+
+    public void setModuleName(String moduleName) {
+        this.moduleName = moduleName;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public void setLevel(int level) {
+        this.level = level;
+    }
+
+    public String getLicName() {
+        return licName;
+    }
+
+    public void setLicName(String licName) {
+        this.licName = licName;
+    }
+
+    public String getLicEmail() {
+        return licEmail;
+    }
+
+    public void setLicEmail(String licEmail) {
+        this.licEmail = licEmail;
+    }
 }
