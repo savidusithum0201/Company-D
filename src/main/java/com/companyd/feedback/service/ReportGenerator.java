@@ -4,6 +4,7 @@ import com.lowagie.text.*;
 import com.lowagie.text.pdf.*;
 import java.io.FileOutputStream;
 import com.lowagie.text.Image;
+import com.companyd.feedback.service.ChartGenerator; 
 
 public class ReportGenerator {
 
@@ -355,15 +356,16 @@ public class ReportGenerator {
 
            // 16. FEEDBACK PIE CHART
 
-           addHeading(document, "16. Feedback Pie Chart");
+          // 16. FEEDBACK PIE CHART
 
-           ChartGenerator chartGenerator = new ChartGenerator();
+addHeading(document, "16. Feedback Pie Chart");
 
-           byte[] pieChartData = chartGenerator.generateFeedbackPieChart();
-           Image pieChart = Image.getInstance(pieChartData);
-           pieChart.scaleToFit(450, 300);
-           document.add(pieChart);
+byte[] pieChartData = new ChartGenerator().generateFeedbackPieChart();
 
+Image pieChart = Image.getInstance(pieChartData);
+pieChart.scaleToFit(450, 300);
+
+document.add(pieChart);
             document.close();
 
             System.out.println(
