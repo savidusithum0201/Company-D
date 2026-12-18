@@ -5,16 +5,40 @@ import com.companyd.feedback.exception.ReportNotApprovedException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import jakarta.persistence.*;
 
 /** Represents a generated feedback report and its approval workflow. */
+@Entity
+@Table(name = "approval_reports")
 public class Report {
-    private final String reportId;
-    private  String filePath;
-    private final Long licId;
+
+    @Id
+    private String reportId;
+
+    @Column(nullable = false)
+    private String filePath;
+
+    @Column(nullable = false)
+    private Long licId;
+
+    @Enumerated(EnumType.STRING)
     private ReportStatus status;
+
+    @Embedded
     private Approval approval;
-    private final List<AuditLogEntry> auditLog;
-    
+
+    @ElementCollection
+    @CollectionTable(
+            name = "report_audit_log",
+            joinColumns = @JoinColumn(name = "report_id"))
+    @OrderColumn(name = "entry_order")
+    private List<AuditLogEntry> auditLog;
+
+    @Version
+    private Long version;
+
+    protected Report() {
+    }
     public Report(String reportId, String filePath, Long licId) {
 
    if (reportId == null || reportId.isBlank()

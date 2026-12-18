@@ -32,6 +32,10 @@ public class SecurityConfig {
                 // Staff access
                 .requestMatchers("/lecturer/**")
                 .hasRole("STAFF")
+                    
+                // Dean access
+                .requestMatchers("/dean/**")
+                .hasRole("DEAN")
 
                 // Student feedback pages
                 .requestMatchers("/student/**")
@@ -43,9 +47,10 @@ public class SecurityConfig {
 
             // Login configuration
             .formLogin(form -> form
-                .loginPage("/login")
-                .permitAll()
-            )
+            .loginPage("/login")
+            .defaultSuccessUrl("/staff/home", false)
+            .permitAll()
+        )
 
             // Logout configuration
             .logout(logout -> logout

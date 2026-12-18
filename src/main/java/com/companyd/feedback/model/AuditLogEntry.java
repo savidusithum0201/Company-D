@@ -1,14 +1,20 @@
 package com.companyd.feedback.model;
+
+import jakarta.persistence.Embeddable;
+import jakarta.persistence.Column;
 import java.time.LocalDateTime;
 
-/**
- * Records report workflow actions only.
- * Do not add student names, IDs, IP addresses or feedback answers here.
- */
+@Embeddable
 public class AuditLogEntry {
-    private final String actor;
-    private final String action;
-    private final LocalDateTime timestamp;
+
+    private String actor;
+    private String action;
+
+    @Column(name = "action_time")
+    private LocalDateTime timestamp;
+
+    protected AuditLogEntry() {
+    }
 
     public AuditLogEntry(String actor, String action) {
         this.actor = actor;
@@ -16,9 +22,17 @@ public class AuditLogEntry {
         this.timestamp = LocalDateTime.now();
     }
 
-    public String getActor() { return actor; }
-    public String getAction() { return action; }
-    public LocalDateTime getTimestamp() { return timestamp; }
+    public String getActor() {
+        return actor;
+    }
+
+    public String getAction() {
+        return action;
+    }
+
+    public LocalDateTime getTimestamp() {
+        return timestamp;
+    }
 
     @Override
     public String toString() {

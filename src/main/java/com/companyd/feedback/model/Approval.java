@@ -1,13 +1,22 @@
 package com.companyd.feedback.model;
 
+import jakarta.persistence.Embeddable;
+import jakarta.persistence.Column;
 import java.time.LocalDateTime;
 
-/** Stores the Dean's decision and comment for a report. */
+@Embeddable
 public class Approval {
-    private final String deanName;
-    private final String decision;
-    private final String comment;
-    private final LocalDateTime decisionDate;
+
+    private String deanName;
+    private String decision;
+
+    @Column(length = 2000)
+    private String comment;
+
+    private LocalDateTime decisionDate;
+
+    protected Approval() {
+    }
 
     public Approval(String deanName, String decision, String comment) {
         this.deanName = deanName;
@@ -16,8 +25,19 @@ public class Approval {
         this.decisionDate = LocalDateTime.now();
     }
 
-    public String getDeanName() { return deanName; }
-    public String getDecision() { return decision; }
-    public String getComment() { return comment; }
-    public LocalDateTime getDecisionDate() { return decisionDate; }
+    public String getDeanName() {
+        return deanName;
+    }
+
+    public String getDecision() {
+        return decision;
+    }
+
+    public String getComment() {
+        return comment;
+    }
+
+    public LocalDateTime getDecisionDate() {
+        return decisionDate;
+    }
 }

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dean Report Review</title>
+</head>
+<body>
+
+    <h1>Dean's Report Review</h1>
+    <h2>Pending Reports</h2>
+
+    <p th:if="${message}" th:text="${message}"></p>
+
+    <p th:if="${error}" th:text="${error}"></p>
+
+    <p th:if="${reports.isEmpty()}">
+        No reports are waiting for approval.
+    </p>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Report ID</th>
+            <th>Lecturer ID</th>
+            <th>Status</th>
+            <th>PDF Report</th>
+            <th>Review</th>
+        </tr>
+
+        <tr th:each="report : ${reports}">
+
+            <td th:text="${report.reportId}"></td>
+            <td th:text="${report.licId}"></td>
+            <td th:text="${report.status}"></td>
+            <td>
+    <a th:href="@{/dean/reports/{id}/pdf(id=${report.reportId})}"
+       target="_blank" rel="noopener">
+        View PDF
+    </a>
+</td>
+
+            <td>
+                <form th:action="@{/dean/reports/decision}"
+                      method="post">
+
+                    <input type="hidden" name="reportId"
+                           th:value="${report.reportId}">
+
+                    <label>
+                        <input type="checkbox" name="confirmed"
+                               value="true">
+                        Confirm approval
+                    </label>
+
+                    <br><br>
+
+                    <textarea name="comment"
+                              placeholder="Enter review comment"
+                              maxlength="2000"
+                              required></textarea>
+
+                    <br><br>
+
+                    <button type="submit"
+                            name="decision"
+                            value="approve">
+                        Approve
+                    </button>
+
+                    <button type="submit"
+                            name="decision"
+                            value="reject">
+                        Reject
+                    </button>
+
+                </form>
+            </td>
+
+        </tr>
+
+    </table>
+
+    <br>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+</html>

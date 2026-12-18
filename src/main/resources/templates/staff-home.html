@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Staff Dashboard</title>
+</head>
+<body>
+
+    <h1>Staff Dashboard</h1>
+
+    <p>You have successfully logged in.</p>
+
+    <a th:href="@{/dean/reports}">Dean Report Review</a>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+</html>
