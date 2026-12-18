@@ -15,14 +15,17 @@ import java.time.LocalDate;
 
 import org.jfree.chart.ChartUtils;
 import org.jfree.chart.JFreeChart;
-
+import java.util.Map;
 /**
  * Creates a PDF preview of the feedback charts.
  */
 public class ReportLayout {
 
-    public byte[] createReport(Report report)
-            throws Exception {
+public byte[] createReport(
+        Report report,
+        Map<String, Double> sectionScores,
+        Map<String, Integer> distribution)
+        throws Exception {
 
         ByteArrayOutputStream output =
                 new ByteArrayOutputStream();
@@ -98,9 +101,11 @@ public class ReportLayout {
 
             ChartGenerator generator = new ChartGenerator();
 
-            JFreeChart barChart = generator.createBarChart();
+            JFreeChart barChart =
+        generator.createBarChart(sectionScores);
 
-            JFreeChart pieChart = generator.createPieChart();
+JFreeChart pieChart =
+        generator.createPieChart(distribution);
 
             // Add charts to the PDF
 

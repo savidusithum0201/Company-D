@@ -5,6 +5,7 @@ import org.jfree.chart.JFreeChart;
 import org.jfree.chart.plot.PlotOrientation;
 import org.jfree.data.category.DefaultCategoryDataset;
 import org.jfree.data.general.DefaultPieDataset;
+import java.util.Map;
 public class ChartGenerator {
 
     public JFreeChart createBarChart() {
@@ -54,5 +55,67 @@ public class ChartGenerator {
     );
 
     return chart;
+}
+    public JFreeChart createBarChart(
+        Map<String, Double> sectionScores) {
+
+    DefaultCategoryDataset dataset =
+            new DefaultCategoryDataset();
+
+    for (Map.Entry<String, Double> entry
+            : sectionScores.entrySet()) {
+
+        dataset.addValue(
+                entry.getValue(),
+                "Average",
+                entry.getKey()
+        );
+    }
+
+    JFreeChart chart = ChartFactory.createBarChart(
+            "Average Score per Section",
+            "Section",
+            "Average Score",
+            dataset,
+            PlotOrientation.VERTICAL,
+            false,
+            true,
+            false
+    );
+
+    chart.getCategoryPlot()
+         .getRangeAxis()
+         .setRange(0, 5);
+
+    return chart;
+}
+    public JFreeChart createPieChart(
+        Map<String, Integer> distribution) {
+
+    DefaultPieDataset<String> dataset =
+            new DefaultPieDataset<>();
+
+    dataset.setValue("Excellent (5)",
+            distribution.getOrDefault("5", 0));
+
+    dataset.setValue("Good (4)",
+            distribution.getOrDefault("4", 0));
+
+    dataset.setValue("Average (3)",
+            distribution.getOrDefault("3", 0));
+
+    dataset.setValue("Poor (2)",
+            distribution.getOrDefault("2", 0));
+
+    dataset.setValue("Very Poor (1)",
+            distribution.getOrDefault("1", 0));
+
+    return ChartFactory.createPieChart(
+            "Rating Distribution",
+            dataset,
+            true,
+            true,
+            false
+    );
 }
 }

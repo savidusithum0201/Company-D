@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import java.util.Map;
 
 public class ReportLayoutTest {
 
@@ -20,7 +21,26 @@ public class ReportLayoutTest {
 
         ReportLayout layout = new ReportLayout();
 
-        byte[] pdfData = layout.createReport(report);
+Map<String, Double> sectionScores = Map.of(
+        "Teaching", 4.8,
+        "Content", 3.5,
+        "Resources", 4.1,
+        "Assessment", 2.9
+);
+
+Map<String, Integer> distribution = Map.of(
+        "5", 10,
+        "4", 8,
+        "3", 6,
+        "2", 4,
+        "1", 2
+);
+
+byte[] pdfData = layout.createReport(
+        report,
+        sectionScores,
+        distribution
+);
 
         Path folder = Path.of("target", "Reports");
 
