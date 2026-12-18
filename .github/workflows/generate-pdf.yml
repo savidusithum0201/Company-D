@@ -1,5 +1,3 @@
-
-
 name: Generate Student Feedback PDF
 
 on:
@@ -23,14 +21,14 @@ jobs:
       - name: Build project
         run: mvn clean package -DskipTests
 
-      - name: Find generated PDF
+      - name: Generate Project Report using OpenPDF
         run: |
-          echo "Searching for generated PDF files..."
-          find . -type f -iname "*.pdf"
+          mvn -DskipTests compile org.codehaus.mojo:exec-maven-plugin:3.5.0:java \
+          -Dexec.mainClass=com.companyd.feedback.ReportGenerator
 
       - name: Upload generated PDF
         uses: actions/upload-artifact@v4
         with:
-          name: Student-Feedback-PDF
-          path: '**/*.pdf'
+          name: Student-Feedback-Project-Report
+          path: Student_Feedback_Project_Report.pdf
           if-no-files-found: error
