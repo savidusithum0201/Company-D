@@ -1,0 +1,48 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center; padding: 24px;
+  background: #eef5f1; color: #163b33; font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+}
+main {
+  display: grid; grid-template-columns: 44% 56%; width: min(940px,100%);
+  background: white; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 22px 65px #0d443415; border: 1px solid #dce7e1;
+}
+.brand { background: #103e35; color: white; padding: 44px; display:flex; flex-direction:column; justify-content:space-between; gap:50px; }
+.logo {display:flex; align-items:center; gap:12px; font-size:20px; font-weight:600}
+.logo strong {display:grid; place-items:center; width:42px; height:42px; background:#c4f0ce; color:#103e35; border-radius:13px; font-size:17px}
+.title p {color:#b2e1ce; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; font-weight:600}
+h1,h2,p {margin:0}
+h1 {margin-top:12px; font-size:clamp(30px,4vw,46px); letter-spacing:-1.6px; line-height:1.1}
+.art {display:flex; align-items:end; gap:12px; height:132px}
+.art i {flex:1; height:28%; border-radius:9px 9px 2px 2px; background:#23745e}
+.art i:nth-child(2){height:60%;background:#399c7d}
+.art i:nth-child(3){height:43%;background:#62c4a3}
+.art i:nth-child(4){height:83%;background:#88dcaf}
+.art i:last-child{height:100%;background:#c4f0ce}
+.panel {padding:clamp(28px,5vw,62px);min-width:0}
+h2 {font-size:32px;letter-spacing:-1px}
+.panel p,aside {font-size:14px;color:#526e64}
+form {margin:30px 0}
+label {display:block;font-weight:600;font-size:14px;margin:18px 0 7px}
+input,button {font:inherit; border-radius:9px}
+input {width:100%;padding:12px;border:1px solid #b8ccc3;color:#163b33}
+button {cursor:pointer;border:0;background:none;color:#10684f;font-weight:600}
+:focus-visible {outline:3px solid #52bb98;outline-offset:2px}
+.password {position:relative}
+#password {padding-right:76px}
+#show {position:absolute;right:8px;top:8px;bottom:8px;font-size:14px}
+#submit {width:100%;padding:13px;color:white;background:#116b54;margin-top:22px}
+#submit:hover:enabled {background:#103e35}
+#submit:disabled {opacity:.63;cursor:not-allowed}
+#retry {margin-top:12px;font-size:14px}
+#notice:not(:empty){margin-top:14px;color:#93451c}
+aside {padding-top:20px;border-top:1px solid #dce7e1}
+aside b {color:#163b33}
+@media(max-width:720px){
+  body{padding:12px} main{grid-template-columns:100%;max-width:490px}
+  .brand{padding:22px 26px;gap:18px}.art,.title p{display:none}
+  h1{font-size:23px;letter-spacing:-.5px;margin:0}h1 br{display:none}h1 br:after{content:' '}
+  .panel{padding:24px}h2{font-size:27px}
+}
