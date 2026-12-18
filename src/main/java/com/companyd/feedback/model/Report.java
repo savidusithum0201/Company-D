@@ -10,20 +10,20 @@ import java.util.List;
 public class Report {
     private final String reportId;
     private  String filePath;
-    private final String licId;
+    private final Long licId;
     private ReportStatus status;
     private Approval approval;
     private final List<AuditLogEntry> auditLog;
     
-    public Report(String reportId, String filePath, String licId) {
+    public Report(String reportId, String filePath, Long licId) {
 
-    if (reportId == null || reportId.isBlank()
-            || filePath == null || filePath.isBlank()
-            || licId == null || licId.isBlank()) {
+   if (reportId == null || reportId.isBlank()
+        || filePath == null || filePath.isBlank()
+        || licId == null || licId <= 0) {
 
-        throw new IllegalArgumentException(
-                "Report ID, file path and LIC ID are required.");
-    }
+    throw new IllegalArgumentException(
+            "Report ID, file path and LIC ID are required.");
+} 
 
     this.reportId = reportId;
     this.filePath = filePath;
@@ -143,4 +143,7 @@ public void reject(Dean dean, String comment)
     public List<AuditLogEntry> getAuditLog() {
         return Collections.unmodifiableList(auditLog);
     }
+    public Long getLicId() {
+    return licId;
+}
 }

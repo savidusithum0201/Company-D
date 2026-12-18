@@ -1,12 +1,16 @@
 package com.companyd.feedback.model;
 
+import jakarta.persistence.Entity;
 import com.companyd.feedback.exception.AuthenticationException;
 
+@Entity
 public class Dean extends StaffUser {
 
-    public Dean(String userId, String name,
-            String email, String password) {
-        super(userId, name, email, password);
+    public Dean() {
+    }
+
+    public Dean(String name, String email, String password) {
+        super(name, email, password);
     }
 
     @Override

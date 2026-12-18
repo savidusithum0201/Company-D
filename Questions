@@ -1,0 +1,35 @@
+package com.mycompany.viva;
+public abstract class Question {
+
+    private final String questionId;
+    private final String prompt;
+    private final boolean mandatory;
+
+ 
+    public Question(String questionId, String prompt, boolean mandatory) {
+        this.questionId = questionId;
+        this.prompt = prompt;
+        this.mandatory = mandatory;
+    }
+
+    public boolean validate(Answer answer) {
+
+        if (answer == null) {
+            return !mandatory;
+        }
+
+        return true;
+    }
+
+    public String getQuestionId() {
+        return questionId;
+    }
+
+    public String getPrompt() {
+        return prompt;
+    }
+
+    public boolean isMandatory() {
+        return mandatory;
+    }
+}

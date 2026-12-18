@@ -1,55 +1,51 @@
 package com.companyd.feedback.model;
 
-import com.companyd.feedback.util.PasswordUtil;
+import jakarta.persistence.Entity;
 import com.companyd.feedback.exception.AuthenticationException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
 
-/**
- * Common parent class for staff members.
- * Private fields protect account information (encapsulation).
- */
-public abstract class StaffUser {
-    private final String userId;
-    private final String name;
-    private final String email;
-    private final String salt;
-    private final String passwordHash;
-    private boolean authenticated;
+@Entity
+public abstract class StaffUser extends User {
 
-    protected StaffUser(String userId, String name, String email, String password) {
-        if (isBlank(userId) || isBlank(name) || isBlank(email)
-                || password == null || password.length() < 6) {
-            throw new IllegalArgumentException(
-                    "Enter user ID, name, email and a password of at least 6 characters.");
-        }
-        this.userId = userId;
-        this.name = name;
-        this.email = email;
-        this.salt = PasswordUtil.createSalt();
-        this.passwordHash = PasswordUtil.hashPassword(password, salt);
+    private static final BCryptPasswordEncoder encoder =
+            new BCryptPasswordEncoder();
+
+    public StaffUser() {
     }
 
-public boolean login(String password) {
-    authenticated = password != null
-            && PasswordUtil.verifyPassword(password, salt, passwordHash);
-    return authenticated;
-}
-
-    public void logout() {
-        authenticated = false;
+    public StaffUser(String name, String email, String password) {
+        super(name, email, encoder.encode(password));
     }
 
-    protected void requireLogin() throws AuthenticationException {
-        if (!authenticated) {
-            throw new AuthenticationException("Please log in before using this function.");
-        }
+    public boolean login(String password) {
+        return password != null
+                && getPassword() != null
+                && encoder.matches(password, getPassword());
     }
 
-    public String getUserId() { return userId; }
-    public String getName() { return name; }
-    public String getEmail() { return email; }
     public abstract String getRole();
 
-    private static boolean isBlank(String value) {
-        return value == null || value.isBlank();
+    protected void requireLogin() throws AuthenticationException {
+
+        Authentication auth =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        if (auth == null || !auth.isAuthenticated()
+                || !getEmail().equals(auth.getName())) {
+
+            throw new AuthenticationException(
+                    "Please log in first.");
+        }
+
+        for (GrantedAuthority authority : auth.getAuthorities()) {
+            if (authority.getAuthority().equals("ROLE_" + getRole())) {
+                return;
+            }
+        }
+
+        throw new AuthenticationException("Access denied.");
     }
 }

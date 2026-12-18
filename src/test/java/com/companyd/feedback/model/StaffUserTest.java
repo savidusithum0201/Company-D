@@ -9,15 +9,14 @@ public class StaffUserTest {
     public void testLogin() {
 
         Dean dean = new Dean(
-                "D001", "Demo Dean",
-                "dean@example.com", "Test1234");
+                "Demo Dean", "dean@example.com", "Test1234");
 
         assertTrue(dean.login("Test1234"));
         assertFalse(dean.login("WrongPassword"));
-
-        assertTrue(dean.login("Test1234"));
         assertFalse(dean.login(null));
 
         assertEquals("DEAN", dean.getRole());
+
+        assertNotEquals("Test1234", dean.getPassword());
     }
 }
