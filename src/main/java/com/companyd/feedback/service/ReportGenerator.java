@@ -343,9 +343,18 @@ public class ReportGenerator {
                     + "should be evaluated against the requirements "
                     + "specified in the project assignment.");
 
-            // 17. REFERENCES AND DECLARATION
+            // 17. FEEDBACK PIE CHART
 
-            addHeading(document, "17. References");
+            addHeading(document, "17. Feedback Pie Chart");
+
+            byte[] pieChartData = new ChartGenerator().generateFeedbackPieChart();
+            Image pieChart = Image.getInstance(pieChartData);
+            pieChart.scaleToFit(450, 300);
+            document.add(pieChart);
+
+            // 18. REFERENCES 
+
+            addHeading(document, "18. References");
 
             addText(document,
                     "1. EC2493 Object Oriented Programming - Semester "
@@ -354,18 +363,6 @@ public class ReportGenerator {
                     + "3. Java documentation.\n\n"
                     + "4. [Add other resources actually used].");
 
-           // 16. FEEDBACK PIE CHART
-
-          // 16. FEEDBACK PIE CHART
-
-addHeading(document, "16. Feedback Pie Chart");
-
-byte[] pieChartData = new ChartGenerator().generateFeedbackPieChart();
-
-Image pieChart = Image.getInstance(pieChartData);
-pieChart.scaleToFit(450, 300);
-
-document.add(pieChart);
             document.close();
 
             System.out.println(
