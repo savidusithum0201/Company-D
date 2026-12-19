@@ -83,7 +83,9 @@ public class ChartGenerator {
                     -angle
             );
 
-            canvas.closePathFill();
+         
+            canvas.closePath();
+            canvas.fill();
 
             startAngle -= angle;
         }
