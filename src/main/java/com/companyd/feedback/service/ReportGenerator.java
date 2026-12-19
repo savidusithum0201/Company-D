@@ -1,10 +1,10 @@
-package com.companyd.feedback;
+package com.companyd.feedback.service;
 
 import com.lowagie.text.*;
 import com.lowagie.text.pdf.*;
 import java.io.FileOutputStream;
 import com.lowagie.text.Image;
-import com.companyd.feedback.service.ChartGenerator; 
+
 
 public class ReportGenerator {
 
