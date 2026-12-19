@@ -1,186 +1,48 @@
-package report;
+package com.companyd.feedback.service;
 
 import com.lowagie.text.*;
 import com.lowagie.text.pdf.*;
-
 import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
+import javax.imageio.ImageIO;
 
 public class ReportGenerator {
 
     private static final Font TITLE =
-            new Font(Font.HELVETICA, 22, Font.BOLD);
-
+            new Font(Font.TIMES_ROMAN, 22, Font.BOLD);
     private static final Font HEADING =
             new Font(Font.TIMES_ROMAN, 16, Font.BOLD);
-
-    private static final Font SUBHEADING =
-            new Font(Font.TIMES_ROMAN, 13, Font.BOLD);
-
+    private static final Font SUB =
+            new Font(Font.TIMES_ROMAN, 12, Font.BOLD);
     private static final Font BODY =
-            new Font(Font.TIMES_ROMAN, 11, Font.NORMAL);
+            new Font(Font.TIMES_ROMAN, 11);
+    private static final Font SMALL =
+            new Font(Font.TIMES_ROMAN, 9);
 
-    private static final Font TABLE_FONT =
-            new Font(Font.TIMES_ROMAN, 9, Font.NORMAL);
+    public static void main(String[] args) throws Exception {
+        new File("target").mkdirs();
 
-    private static final Font TABLE_HEADER =
-            new Font(Font.TIMES_ROMAN, 10, Font.BOLD);
+        Document doc = new Document(PageSize.A4, 50, 50, 45, 45);
 
-    public static void main(String[] args) {
+        PdfWriter.getInstance(doc, new FileOutputStream(
+                "target/Student_Feedback_Project_Report.pdf"));
 
-        try {
+        doc.open();
 
-            File directory = new File("target");
-            directory.mkdirs();
-
-            Document document = new Document(
-                    PageSize.A4, 50, 50, 45, 45);
-
-            PdfWriter.getInstance(
-                    document,
-                    new FileOutputStream(
-                            "target/Student_Feedback_Project_Report.pdf"
-                    )
-            );
-
-            document.open();
-
-            addCoverPage(document);
-
-            addExecutiveSummary(document);
-            addIntroduction(document);
-            addObjectives(document);
-            addSystemOverview(document);
-            addRequirements(document);
-            addSystemDesign(document);
-            addOOPConcepts(document);
-            addDesignPatterns(document);
-            addDatabaseDesign(document);
-            addTesting(document);
-            addTeamResponsibilities(document);
-            addDevelopmentProcess(document);
-            addFeedbackPieChart(document);
-            addChallenges(document);
-            addConclusion(document);
-            addReferences(document);
-
-            document.close();
-
-            System.out.println(
-                    "PDF generated successfully!"
-            );
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            System.exit(1);
-        }
-    }
-
-    // =====================================
-    // COMMON METHODS
-    // =====================================
-
-    private static void addHeading(
-            Document doc, String text)
-            throws DocumentException {
-
-        Paragraph p = new Paragraph(text, HEADING);
-        p.setSpacingBefore(16);
-        p.setSpacingAfter(8);
-        doc.add(p);
-    }
-
-    private static void addSubheading(
-            Document doc, String text)
-            throws DocumentException {
-
-        Paragraph p = new Paragraph(text, SUBHEADING);
-        p.setSpacingBefore(10);
-        p.setSpacingAfter(5);
-        doc.add(p);
-    }
-
-    private static void addParagraph(
-            Document doc, String text)
-            throws DocumentException {
-
-        Paragraph p = new Paragraph(text, BODY);
-        p.setLeading(15);
-        p.setSpacingAfter(7);
-        doc.add(p);
-    }
-
-    private static void addBullets(
-            Document doc, String... items)
-            throws DocumentException {
-
-        for (String item : items) {
-            Paragraph p = new Paragraph(
-                    "- " + item, BODY);
-            p.setIndentationLeft(15);
-            doc.add(p);
-        }
-
-        doc.add(Chunk.NEWLINE);
-    }
-
-    private static void addTable(
-            Document doc,
-            String[] headers,
-            String[][] rows)
-            throws DocumentException {
-
-        PdfPTable table = new PdfPTable(headers.length);
-        table.setWidthPercentage(100);
-        table.setSpacingBefore(5);
-        table.setSpacingAfter(12);
-        table.setHeaderRows(1);
-
-        for (String header : headers) {
-
-            PdfPCell cell = new PdfPCell(
-                    new Phrase(header, TABLE_HEADER));
-
-            cell.setPadding(5);
-            cell.setBackgroundColor(Color.LIGHT_GRAY);
-            table.addCell(cell);
-        }
-
-        for (String[] row : rows) {
-
-            for (String value : row) {
-
-                PdfPCell cell = new PdfPCell(
-                        new Phrase(value, TABLE_FONT));
-
-                cell.setPadding(5);
-                table.addCell(cell);
-            }
-        }
-
-        doc.add(table);
-    }
-
-    // =====================================
-    // COVER PAGE
-    // =====================================
-
-    private static void addCoverPage(Document doc)
-            throws DocumentException {
-
+        // COVER PAGE
         Paragraph title = new Paragraph(
-                "ANONYMOUS STUDENT FEEDBACK SYSTEM",
-                TITLE);
-
+                "ANONYMOUS STUDENT FEEDBACK SYSTEM", TITLE);
         title.setAlignment(Element.ALIGN_CENTER);
         title.setSpacingBefore(100);
-        title.setSpacingAfter(30);
+        title.setSpacingAfter(25);
         doc.add(title);
 
-        String[] details = {
+        for (String line : new String[]{
                 "EC2493 - OBJECT ORIENTED PROGRAMMING",
                 "SEMESTER PROJECT REPORT",
                 "Company: Company D",
@@ -188,350 +50,166 @@ public class ReportGenerator {
                 "Faculty: Faculty of Engineering, SLIIT",
                 "Semester: 2026",
                 "Submission Date: 18 December 2026"
-        };
-
-        for (String text : details) {
-
-            Paragraph p = new Paragraph(text, SUBHEADING);
+        }) {
+            Paragraph p = new Paragraph(line, SUB);
             p.setAlignment(Element.ALIGN_CENTER);
-            p.setSpacingAfter(18);
+            p.setSpacingAfter(16);
             doc.add(p);
         }
 
         doc.newPage();
-    }
 
-    // =====================================
-    // 1. EXECUTIVE SUMMARY
-    // =====================================
+        // 1. EXECUTIVE SUMMARY
+        section(doc, "1. Executive Summary",
+                "The Anonymous Student Feedback System is developed to digitize "
+                + "student feedback collection and reporting within the Faculty "
+                + "of Engineering. It aims to collect anonymous responses, analyse "
+                + "feedback and prepare reports for academic staff.\n\n"
+                + "The project applies object-oriented programming principles "
+                + "using Java, focusing on efficiency, reliability and confidentiality.");
 
-    private static void addExecutiveSummary(Document doc)
-            throws DocumentException {
-
-        addHeading(doc, "1. Executive Summary");
-
-        addParagraph(doc,
-                "The Anonymous Student Feedback System is developed "
-                + "to digitize the student feedback collection and "
-                + "reporting process within the Faculty of Engineering. "
-                + "The system aims to provide an efficient method for "
-                + "collecting anonymous student responses, analysing "
-                + "feedback and preparing reports for academic staff.");
-
-        addParagraph(doc,
-                "The project applies object-oriented programming "
-                + "principles using Java. It focuses on improving "
-                + "the efficiency, reliability and confidentiality "
-                + "of the feedback process.");
-    }
-
-    // =====================================
-    // 2. INTRODUCTION
-    // =====================================
-
-    private static void addIntroduction(Document doc)
-            throws DocumentException {
-
-        addHeading(doc, "2. Introduction");
-
-        addParagraph(doc,
-                "Student feedback is an important part of evaluating "
-                + "the quality of academic modules and teaching methods. "
-                + "Traditional feedback collection and manual analysis "
-                + "can require considerable time and effort.");
-
-        addParagraph(doc,
-                "This project introduces an Anonymous Student Feedback "
-                + "System designed to simplify feedback collection, "
+        // 2. INTRODUCTION
+        section(doc, "2. Introduction",
+                "Student feedback helps evaluate academic modules and teaching "
+                + "methods. Traditional collection and manual analysis can take "
+                + "considerable time. This system simplifies feedback collection, "
                 + "response management and report preparation.");
-    }
 
-    // =====================================
-    // 3. PROJECT OBJECTIVES
-    // =====================================
+        // 3. PROJECT OBJECTIVES
+        section(doc, "3. Project Objectives",
+                "- Develop a digital student feedback system.\n"
+                + "- Maintain student anonymity.\n"
+                + "- Collect and store feedback responses.\n"
+                + "- Analyse collected feedback.\n"
+                + "- Generate structured feedback reports.\n"
+                + "- Apply object-oriented programming concepts.");
 
-    private static void addObjectives(Document doc)
-            throws DocumentException {
-
-        addHeading(doc, "3. Project Objectives");
-
-        addBullets(doc,
-                "To develop a digital student feedback system.",
-                "To maintain student anonymity.",
-                "To collect and store feedback responses.",
-                "To analyse collected feedback.",
-                "To generate structured feedback reports.",
-                "To apply object-oriented programming concepts.");
-    }
-
-    // =====================================
-    // 4. SYSTEM OVERVIEW
-    // =====================================
-
-    private static void addSystemOverview(Document doc)
-            throws DocumentException {
-
-        addHeading(doc, "4. System Overview");
-
-        addParagraph(doc,
-                "The proposed system provides facilities for students "
-                + "to submit feedback and allows authorized staff to "
-                + "manage feedback sessions and review reports.");
-
-        addParagraph(doc,
-                "The main system components include feedback collection, "
-                + "question management, response storage, report "
+        // 4. SYSTEM OVERVIEW
+        section(doc, "4. System Overview",
+                "Students can submit feedback, while authorized staff can manage "
+                + "sessions and review reports. The main components are feedback "
+                + "collection, question management, response storage, report "
                 + "generation and administrative functions.");
-    }
 
-    // =====================================
-    // 5. SYSTEM REQUIREMENTS
-    // =====================================
+        // 5. SYSTEM REQUIREMENTS
+        heading(doc, "5. System Requirements");
 
-    private static void addRequirements(Document doc)
-            throws DocumentException {
+        sub(doc, "5.1 Functional Requirements");
+        body(doc, "- Student feedback submission.\n"
+                + "- Question management.\n"
+                + "- Feedback session management.\n"
+                + "- Anonymous response storage.\n"
+                + "- Feedback analysis and report generation.\n"
+                + "- Report approval and email delivery.");
 
-        addHeading(doc, "5. System Requirements");
+        sub(doc, "5.2 Non-Functional Requirements");
+        body(doc, "- Security and confidentiality.\n"
+                + "- System reliability.\n"
+                + "- User-friendly interface.\n"
+                + "- Maintainability.\n"
+                + "- Data integrity.");
 
-        addSubheading(doc, "5.1 Functional Requirements");
+        // 6. SYSTEM DESIGN
+        section(doc, "6. System Design",
+                "The system collects feedback without requesting identifying "
+                + "information. The Java implementation separates the feedback "
+                + "form from the classes representing modules, sessions, answers "
+                + "and responses. AnonymousFeedbackSystem manages the Swing "
+                + "interface, validates submissions and processes answers.\n\n"
+                + "Architecture diagram: Shows the interface, processing logic "
+                + "and data models.\n"
+                + "UML use case diagram: Describes module selection, semester "
+                + "selection, answering questions and submission.\n"
+                + "Class diagram: Shows attributes, methods and relationships.\n"
+                + "Sequence diagrams: Show form creation, validation and submission.\n"
+                + "Report workflow state diagram: Shows report generation stages.\n"
+                + "Database schema: Describes proposed persistent storage.");
 
-        addBullets(doc,
-                "Student feedback submission.",
-                "Question management.",
-                "Feedback session management.",
-                "Anonymous response storage.",
-                "Feedback analysis and report generation.",
-                "Report approval and email delivery.");
+        // 7. OBJECT-ORIENTED PROGRAMMING CONCEPTS
+        heading(doc, "7. Object-Oriented Programming Concepts");
 
-        addSubheading(doc, "5.2 Non-Functional Requirements");
+        sub(doc, "7.1 Encapsulation");
+        body(doc, "AnonymousFeedbackSystem declares frame, moduleBox, semesterBox, "
+                + "rating1, rating2, choiceBox and commentArea as private fields. "
+                + "Private methods createForm() and submitFeedback() control form "
+                + "creation and submission. The nested data classes have fields "
+                + "that are not private, so encapsulation is not consistent "
+                + "across all classes.");
 
-        addBullets(doc,
-                "Security and confidentiality.",
-                "System reliability.",
-                "User-friendly interface.",
-                "Maintainability.",
-                "Data integrity.");
-    }
+        sub(doc, "7.2 Inheritance");
+        body(doc, "The system does not define inheritance between its own classes. "
+                + "It uses inheritance through Java Swing. JPanel and JScrollPane "
+                + "inherit from JComponent and help arrange the scrollable form.");
 
-    // =====================================
-    // 6. SYSTEM DESIGN
-    // =====================================
+        sub(doc, "7.3 Polymorphism");
+        body(doc, "mainPanel.add() accepts different Swing components, including "
+                + "JLabel, JComboBox, JScrollPane and JButton, through the common "
+                + "Component type. Module also overrides toString() to display "
+                + "the module code and name.");
 
-    private static void addSystemDesign(Document doc)
-            throws DocumentException {
+        sub(doc, "7.4 Abstraction");
+        body(doc, "createForm() builds the interface, submitFeedback() validates "
+                + "and processes answers, and createRatingBox() provides a "
+                + "reusable way to create a rating box.");
 
-        addHeading(doc, "6. System Design");
+        sub(doc, "7.5 Interfaces and Collections");
+        body(doc, "FeedbackResponse stores answers in an ArrayList<Answer>. "
+                + "addAnswer() adds each answer. A for-each loop in "
+                + "submitFeedback() retrieves and prints the answers. ArrayList "
+                + "implements List, but the field uses the concrete ArrayList type.");
 
-        addParagraph(doc,
-                "The Anonymous Student Feedback System is designed "
-                + "to collect student feedback without requesting "
-                + "identifying information. The Java implementation "
-                + "separates the feedback form from the classes that "
-                + "represent modules, feedback sessions, answers and "
-                + "responses. The AnonymousFeedbackSystem class manages "
-                + "the Swing interface, validates submissions and "
-                + "processes the answers.");
+        // 8. DESIGN PATTERNS
+        heading(doc, "8. Design Patterns");
 
-        addParagraph(doc,
-                "The system design is documented through the "
-                + "following diagrams:");
+        sub(doc, "Pattern 1: Observer pattern (event-driven programming)");
+        body(doc, "The submit button registers an action listener using "
+                + "submitButton.addActionListener(e -> submitFeedback()). "
+                + "The listener validates the form and processes the response.");
 
-        addBullets(doc,
-                "Architecture diagram: Shows how the user interface "
-                + "interacts with the feedback-processing logic "
-                + "and data models.",
+        sub(doc, "Pattern 2: Encapsulation");
+        body(doc, "The main form keeps interface components in private fields "
+                + "and uses createForm() and submitFeedback() to manage behavior.");
 
-                "UML use case diagram: Describes how students select "
-                + "a module and semester, answer questions and "
-                + "submit feedback.",
+        sub(doc, "Pattern 3: Separation of concerns");
+        body(doc, "Separate classes represent modules, sessions, answers and "
+                + "responses. AnonymousFeedbackSystem manages the interface "
+                + "and submission process.");
 
-                "Class diagram: Shows the structure of the system, "
-                + "including attributes, methods and relationships.",
+        // 9. DATABASE DESIGN
+        heading(doc, "9. Database Design");
 
-                "Sequence diagrams: Illustrate the order of "
-                + "interactions during form creation, validation "
-                + "and feedback submission.",
+        body(doc, "The proposed database organizes modules, sessions, questions, "
+                + "responses and answers into five related tables. It stores no "
+                + "student identifiers. The current Java implementation stores "
+                + "answers in an ArrayList and prints them to the console.");
 
-                "Report workflow state diagram: Shows the stages "
-                + "of report generation and transitions.",
+        sub(doc, "9.1 Database Tables");
+        String[] columns = {"Field", "Data type", "Constraint"};
 
-                "Database schema: Describes how modules, sessions, "
-                + "responses and answers would be organized for "
-                + "persistent storage.");
-    }
-
-    // =====================================
-    // 7. OOP CONCEPTS
-    // =====================================
-
-    private static void addOOPConcepts(Document doc)
-            throws DocumentException {
-
-        addHeading(doc,
-                "7. Object-Oriented Programming Concepts");
-
-        addSubheading(doc, "7.1 Encapsulation");
-
-        addParagraph(doc,
-                "The AnonymousFeedbackSystem class declares its "
-                + "graphical user interface components as private "
-                + "fields. These include frame, moduleBox, semesterBox, "
-                + "rating1, rating2, choiceBox, and commentArea. "
-                + "The private methods createForm() and submitFeedback() "
-                + "control how the form is created and submitted.");
-
-        addParagraph(doc,
-                "The nested classes Module, FeedbackSession, Answer, "
-                + "and FeedbackResponse have fields that are not "
-                + "declared private. Encapsulation is therefore "
-                + "applied to the main form, but not consistently "
-                + "across the data classes.");
-
-        addSubheading(doc, "7.2 Inheritance");
-
-        addParagraph(doc,
-                "The system does not define a parent-child relationship "
-                + "between its own classes. However, it uses inheritance "
-                + "through Java's Swing library. For example, JPanel "
-                + "and JScrollPane inherit from JComponent.");
-
-        addSubheading(doc, "7.3 Polymorphism");
-
-        addParagraph(doc,
-                "Polymorphism is demonstrated when the form adds "
-                + "different Swing components to the same panel. "
-                + "The mainPanel.add() method accepts a JLabel, "
-                + "a JComboBox, a JScrollPane, or a JButton.");
-
-        addParagraph(doc,
-                "The Module class also overrides the toString() "
-                + "method to display the module code and name "
-                + "in the module selection box.");
-
-        addSubheading(doc, "7.4 Abstraction");
-
-        addParagraph(doc,
-                "The system separates the main operations into "
-                + "methods with specific responsibilities. The "
-                + "createForm() method builds the interface, while "
-                + "submitFeedback() validates the form and processes "
-                + "the answers. The createRatingBox() method provides "
-                + "a reusable way to create a rating box.");
-
-        addSubheading(doc, "7.5 Interfaces and Collections");
-
-        addParagraph(doc,
-                "The FeedbackResponse class uses an ArrayList<Answer> "
-                + "to store the answers submitted by the student. "
-                + "The addAnswer() method adds each answer to the list.");
-
-        addParagraph(doc,
-                "ArrayList implements Java's List interface. "
-                + "In this implementation, the field is declared "
-                + "using the concrete ArrayList type rather than "
-                + "the List interface.");
-    }
-
-    // =====================================
-    // 8. DESIGN PATTERNS
-    // =====================================
-
-    private static void addDesignPatterns(Document doc)
-            throws DocumentException {
-
-        addHeading(doc, "8. Design Patterns");
-
-        addSubheading(doc,
-                "Pattern 1: Observer Pattern");
-
-        addParagraph(doc,
-                "The system uses Java Swing's event-listener "
-                + "mechanism to respond to user actions. The submit "
-                + "button registers an action listener using "
-                + "submitButton.addActionListener(e -> submitFeedback()).");
-
-        addSubheading(doc, "Pattern 2: Encapsulation");
-
-        addParagraph(doc,
-                "The main form keeps its interface components "
-                + "in private fields and uses methods such as "
-                + "createForm() and submitFeedback() to manage "
-                + "form behavior.");
-
-        addSubheading(doc,
-                "Pattern 3: Separation of Concerns");
-
-        addParagraph(doc,
-                "The system uses separate classes for modules, "
-                + "feedback sessions, answers, and feedback responses. "
-                + "The AnonymousFeedbackSystem class manages the "
-                + "user interface and submission process.");
-    }
-
-    // =====================================
-    // 9. DATABASE DESIGN
-    // =====================================
-
-    private static void addDatabaseDesign(Document doc)
-            throws DocumentException {
-
-        addHeading(doc, "9. Database Design");
-
-        addParagraph(doc,
-                "The proposed database design organizes modules, "
-                + "feedback sessions, questions, responses and answers "
-                + "into five related tables. Each response belongs "
-                + "to a feedback session, and each answer links a "
-                + "response to a question.");
-
-        addParagraph(doc,
-                "The database does not store student names, "
-                + "registration numbers or other student identifiers. "
-                + "The current Java implementation stores answers "
-                + "in an ArrayList and prints them to the console. "
-                + "The following schema describes the proposed "
-                + "database for persistent storage.");
-
-        addSubheading(doc, "9.1 Database Tables");
-
-        String[] headers = {
-                "Field", "Data type", "Constraint"
-        };
-
-        addSubheading(doc, "Module");
-
-        addTable(doc, headers, new String[][]{
+        sub(doc, "Module");
+        table(doc, columns, new String[][]{
                 {"module_code", "VARCHAR(10)", "Primary key"},
                 {"module_name", "VARCHAR(100)", "NOT NULL"}
         });
 
-        addSubheading(doc, "FeedbackSession");
-
-        addTable(doc, headers, new String[][]{
+        sub(doc, "FeedbackSession");
+        table(doc, columns, new String[][]{
                 {"session_id", "VARCHAR(20)", "Primary key"},
-                {"module_code", "VARCHAR(10)", "Foreign key -> Module"},
+                {"module_code", "VARCHAR(10)", "Foreign key: Module"},
                 {"semester", "VARCHAR(20)", "NOT NULL"},
                 {"open_date", "DATE", "NOT NULL"},
                 {"close_date", "DATE", "NOT NULL"},
                 {"status", "VARCHAR(10)", "SCHEDULED, OPEN or CLOSED"}
         });
 
-        addSubheading(doc, "Question");
-
-        addTable(doc, headers, new String[][]{
+        sub(doc, "Question");
+        table(doc, columns, new String[][]{
                 {"question_id", "VARCHAR(10)", "Primary key"},
                 {"question_text", "VARCHAR(255)", "NOT NULL"},
                 {"question_type", "VARCHAR(20)", "RATING, CHOICE or TEXT"}
         });
 
-        addParagraph(doc,
-                "The four questions in the Java form correspond "
-                + "to the following records:");
-
-        addTable(doc,
-                new String[]{
-                        "Question ID", "Question type", "Response format"
-                },
+        table(doc, new String[]{"Question ID", "Question type", "Response format"},
                 new String[][]{
                         {"Q1", "RATING", "Teaching rating, 1-5"},
                         {"Q2", "RATING", "Explanation of concepts, 1-5"},
@@ -539,283 +217,331 @@ public class ReportGenerator {
                         {"Q4", "TEXT", "Additional comments or suggestions"}
                 });
 
-        addSubheading(doc, "FeedbackResponse");
-
-        addTable(doc, headers, new String[][]{
+        sub(doc, "FeedbackResponse");
+        table(doc, columns, new String[][]{
                 {"response_id", "VARCHAR(36)", "Primary key"},
-                {"session_id", "VARCHAR(20)", "Foreign key -> FeedbackSession"},
+                {"session_id", "VARCHAR(20)", "Foreign key: FeedbackSession"},
                 {"response_date", "DATE", "NOT NULL"}
         });
 
-        addParagraph(doc,
-                "The Java implementation generates a random UUID "
-                + "for each response. The proposed database uses "
-                + "this UUID as the response identifier rather "
-                + "than a student identifier.");
+        body(doc, "The Java implementation generates a random UUID for each "
+                + "response. The proposed database uses it as the response "
+                + "identifier rather than a student identifier.");
 
-        addSubheading(doc, "Answer");
-
-        addTable(doc, headers, new String[][]{
-                {"response_id", "VARCHAR(36)", "Foreign key -> FeedbackResponse"},
-                {"question_id", "VARCHAR(10)", "Foreign key -> Question"},
+        sub(doc, "Answer");
+        table(doc, columns, new String[][]{
+                {"response_id", "VARCHAR(36)", "Foreign key: FeedbackResponse"},
+                {"question_id", "VARCHAR(10)", "Foreign key: Question"},
                 {"answer_value", "TEXT", "NOT NULL"}
         });
 
-        addParagraph(doc,
-                "The combination of response_id and question_id "
-                + "forms the primary key. This prevents the same "
-                + "question from being stored more than once for "
-                + "a single response.");
+        body(doc, "The combination of response_id and question_id forms the "
+                + "primary key, preventing duplicate answers to the same question.");
 
-        addSubheading(doc, "9.2 Entity Relationships");
+        sub(doc, "9.2 Entity Relationships");
+        body(doc, "- Module to FeedbackSession (1:M)\n"
+                + "- FeedbackSession to FeedbackResponse (1:M)\n"
+                + "- FeedbackResponse to Answer (1:M)\n"
+                + "- Question to Answer (1:M)\n\n"
+                + "Answer connects feedback responses and questions.");
 
-        addBullets(doc,
-                "Module to FeedbackSession (1:M).",
-                "FeedbackSession to FeedbackResponse (1:M).",
-                "FeedbackResponse to Answer (1:M).",
-                "Question to Answer (1:M).");
+        sub(doc, "9.3 Database Schema");
+        body(doc, "Module\n"
+                + "  |-- FeedbackSession\n"
+                + "        |-- FeedbackResponse\n"
+                + "              |-- Answer -- Question");
 
-        addSubheading(doc, "9.3 Database Schema");
+        sub(doc, "9.4 Data Privacy");
+        body(doc, "The proposed schema has no student identity table or foreign "
+                + "key linking a response to a student. Responses can be grouped "
+                + "by module, semester and session. Written comments may still "
+                + "contain identifying information, so the form should remind "
+                + "students not to enter personal details.");
 
-        addParagraph(doc,
-                "Module\n"
-                + "    |-- FeedbackSession\n"
-                + "           |-- FeedbackResponse\n"
-                + "                  |-- Answer -- Question");
+        // 10. TESTING AND EVALUATION
+        section(doc, "10. Testing and Evaluation",
+                "Testing evaluates the correctness and reliability of the system. "
+                + "The test documentation should include the test plan, test cases, "
+                + "expected results, actual results and code coverage information.\n\n"
+                + "Actual testing results: [Insert verified results].");
 
-        addSubheading(doc, "9.4 Data Privacy");
+        // 11. TEAM ROLES AND RESPONSIBILITIES
+        heading(doc, "11. Team Roles and Responsibilities");
 
-        addParagraph(doc,
-                "The proposed schema contains no student identity "
-                + "table or foreign key linking a response to a "
-                + "student. Responses can be grouped by module, "
-                + "semester and session for reporting. Written "
-                + "comments may still contain identifying information "
-                + "if students choose to include it, so the form "
-                + "should remind students not to enter personal details.");
+        body(doc, "The project was developed through teamwork, with responsibilities "
+                + "distributed among group members according to their assigned tasks.");
+
+        table(doc, new String[]{"#", "ID", "Name", "Assigned task"}, new String[][]{
+                {"1", "EN25300312", "Pahasarani P.R.N.",
+                        "Coordinate UML design for Feedback Collection and User "
+                        + "Management, allocate tasks, review the diagram and "
+                        + "ensure consistency among classes and relationships."},
+                {"2", "EN25300239", "Amarasinghe U.A.S.G.",
+                        "Analyse requirements and design StaffUser attributes, "
+                        + "methods and responsibilities."},
+                {"3", "EN25300065", "Maria M.A.D.E.H.",
+                        "Design Administrator and Dean classes, their inheritance "
+                        + "from StaffUser, operations and permissions."},
+                {"4", "EN25300074", "De Silva H.R.D.",
+                        "Design AccessCode attributes, methods and relationships "
+                        + "for anonymous feedback access."},
+                {"5", "EN25100810", "Galabada G.L.S.T.",
+                        "Design AccessCodeRepository and related service dependencies."},
+                {"6", "EN25300120", "Edirisinghe E.M.A.I.S.",
+                        "Design FeedbackSession attributes, methods and associations."},
+                {"7", "EN25300147", "Jayathissa A.G.S.S.S.",
+                        "Design SessionStatus and feedback session state transitions."},
+                {"8", "EN25300152", "Geethanjalee H.K.",
+                        "Design the base Question class and its common attributes "
+                        + "and methods."},
+                {"9", "EN25300338", "Gehara L.T.G.D.",
+                        "Design TextQuestion, RatingQuestion and MultipleChoiceQuestion "
+                        + "and their inheritance relationships."},
+                {"10", "EN25300339", "Senarathna Y.W.K.T.A.",
+                        "Design FeedbackResponse, Answer and repository classes, "
+                        + "define multiplicities and associations, and verify "
+                        + "the Group D1 UML section."}
+        });
+
+        // 12. DEVELOPMENT PROCESS
+        section(doc, "12. Development Process",
+                "The development process involved requirements analysis, system "
+                + "design, implementation, testing and documentation.");
+
+        body(doc, "Supporting documents:\n"
+                + "Sprint Report-2.pdf\n"
+                + "Sprint Report-3.pdf\n"
+                + "progress report.pdf");
+
+        // 13. FEEDBACK ANALYSIS
+        heading(doc, "13. Feedback Analysis");
+        body(doc, "The pie chart below illustrates the distribution of feedback "
+                + "by response category. The displayed counts are example data, "
+                + "not verified student feedback results.");
+
+        // 14. FEEDBACK PIE CHART
+        heading(doc, "14. Feedback Pie Chart");
+        addPieChart(doc);
+
+        // 15. CHALLENGES ENCOUNTERED
+        heading(doc, "15. Challenges Encountered");
+
+        body(doc, "The team encountered technical and organizational challenges "
+                + "in understanding OOP relationships, integrating components, "
+                + "managing data and meeting assignment requirements.");
+
+        sub(doc, "1. Managing feedback data");
+        body(doc, "FeedbackResponse uses an ArrayList<Answer> to store multiple "
+                + "answers. addAnswer() adds each answer to the list.");
+
+        sub(doc, "2. Validating the feedback form");
+        body(doc, "submitFeedback() checks whether the multiple-choice question "
+                + "has been answered. If not, it displays a warning and stops submission.");
+
+        sub(doc, "3. Managing feedback sessions");
+        body(doc, "isOpen() checks the session status. If the session is closed, "
+                + "the system displays a message and stops submission.");
+
+        sub(doc, "4. Preparing the form for the next submission");
+        body(doc, "After submission, the system resets the rating and multiple-choice "
+                + "boxes and clears the comment area.");
+
+        // 16. CONCLUSION
+        section(doc, "16. Conclusion",
+                "The project provides an opportunity to apply object-oriented "
+                + "programming principles to a practical software development "
+                + "problem. The final outcome and achieved functionality should "
+                + "be evaluated against the project assignment requirements.");
+
+        // 17. REFERENCES
+        section(doc, "17. References",
+                "1. EC2493 Object Oriented Programming - Semester Project "
+                + "Specification, 2026.\n"
+                + "2. OpenPDF documentation.\n"
+                + "3. Java documentation.");
+
+        doc.close();
+        System.out.println("PDF generated successfully!");
     }
 
-    // =====================================
-    // 10. TESTING
-    // =====================================
-
-    private static void addTesting(Document doc)
+    private static void heading(Document doc, String text)
             throws DocumentException {
-
-        addHeading(doc, "10. Testing and Evaluation");
-
-        addParagraph(doc,
-                "Testing is performed to evaluate the correctness "
-                + "and reliability of the developed system.");
-
-        addParagraph(doc,
-                "The test documentation should include the test "
-                + "plan, test cases, expected results, actual results "
-                + "and code coverage information.");
-
-        addParagraph(doc,
-                "Actual testing results: [Insert verified results].");
+        Paragraph p = new Paragraph(text, HEADING);
+        p.setSpacingBefore(14);
+        p.setSpacingAfter(7);
+        p.setKeepTogether(true);
+        doc.add(p);
     }
 
-    // =====================================
-    // 11. TEAM RESPONSIBILITIES
-    // =====================================
-
-    private static void addTeamResponsibilities(Document doc)
+    private static void sub(Document doc, String text)
             throws DocumentException {
-
-        addHeading(doc, "11. Team Roles and Responsibilities");
-
-        addParagraph(doc,
-                "The project was developed through teamwork, "
-                + "with responsibilities distributed among group "
-                + "members according to their assigned tasks.");
-
-        addTable(doc,
-                new String[]{
-                        "#", "ID", "Name", "Assigned task"
-                },
-                new String[][]{
-
-                        {"1", "EN25300312", "Pahasarani P.R.N.",
-                                "Coordinate UML design activities, allocate "
-                                + "tasks, review the completed diagram and "
-                                + "ensure consistency among classes."},
-
-                        {"2", "EN25300239", "Amarasinghe U.A.S.G.",
-                                "Analyze requirements and design the "
-                                + "StaffUser class."},
-
-                        {"3", "EN25300065", "Maria M.A.D.E.H.",
-                                "Design Administrator and Dean classes "
-                                + "and their inheritance relationships."},
-
-                        {"4", "EN25300074", "De Silva H.R.D.",
-                                "Design the AccessCode class."},
-
-                        {"5", "EN25100810", "Galabada G.L.S.T.",
-                                "Design AccessCodeRepository and related "
-                                + "service components."},
-
-                        {"6", "EN25300120", "Edirisinghe E.M.A.I.S.",
-                                "Design FeedbackSession attributes, "
-                                + "methods and associations."},
-
-                        {"7", "EN25300147", "Jayathissa A.G.S.S.S.",
-                                "Design the SessionStatus enumeration "
-                                + "and session workflow."},
-
-                        {"8", "EN25300152", "Geethanjalee H.K.",
-                                "Design the base Question class."},
-
-                        {"9", "EN25300338", "Gehara L.T.G.D.",
-                                "Design TextQuestion, RatingQuestion "
-                                + "and MultipleChoiceQuestion classes."},
-
-                        {"10", "EN25300339", "Senarathna Y.W.K.T.A.",
-                                "Design FeedbackResponse, Answer and "
-                                + "related repository classes."}
-                });
+        Paragraph p = new Paragraph(text, SUB);
+        p.setSpacingBefore(8);
+        p.setSpacingAfter(4);
+        doc.add(p);
     }
 
-    // =====================================
-    // 12. DEVELOPMENT PROCESS
-    // =====================================
-
-    private static void addDevelopmentProcess(Document doc)
-            throws Exception {
-
-        addHeading(doc, "12. Development Process");
-
-        addParagraph(doc,
-                "The development process involved requirements "
-                + "analysis, system design, implementation, "
-                + "testing and documentation.");
-
-        addSubheading(doc, "Supporting Documents");
-
-        addParagraph(doc,
-                "Sprint Report-2.pdf");
-
-        addParagraph(doc,
-                "Sprint Report-3.pdf");
-
-        addParagraph(doc,
-                "progress report.pdf");
+    private static void body(Document doc, String text)
+            throws DocumentException {
+        Paragraph p = new Paragraph(text, BODY);
+        p.setLeading(14);
+        p.setSpacingAfter(7);
+        doc.add(p);
     }
 
-    // =====================================
-    // 14. FEEDBACK PIE CHART
-    // =====================================
+    private static void section(Document doc, String title, String text)
+            throws DocumentException {
+        heading(doc, title);
+        body(doc, text);
+    }
 
-    private static void addFeedbackPieChart(Document doc)
-            throws Exception {
+    private static void table(Document doc, String[] headers, String[][] rows)
+            throws DocumentException {
+        PdfPTable t = new PdfPTable(headers.length);
+        t.setWidthPercentage(100);
+        t.setSpacingAfter(10);
+        t.setHeaderRows(1);
 
-        addHeading(doc, "14. Feedback Pie Chart");
+        for (String h : headers) {
+            PdfPCell c = new PdfPCell(new Phrase(h, SUB));
+            c.setBackgroundColor(Color.LIGHT_GRAY);
+            c.setPadding(5);
+            t.addCell(c);
+        }
 
-        ChartGenerator chartGenerator = new ChartGenerator();
+        for (String[] row : rows) {
+            for (String value : row) {
+                PdfPCell c = new PdfPCell(new Phrase(value, SMALL));
+                c.setPadding(5);
+                t.addCell(c);
+            }
+        }
 
-        byte[] pieChartData =
-                chartGenerator.generateFeedbackPieChart();
+        doc.add(t);
+    }
 
-        Image pieChart = Image.getInstance(pieChartData);
+    // PIE CHART: create the image in memory and embed it in the PDF.
+    private static void addPieChart(Document doc) throws Exception {
 
+        // Example values only. Replace with verified feedback counts.
+        int[] counts = {65, 27, 8};
+        String[] labels = {"Positive", "Neutral", "Negative"};
+        Color[] colors = {Color.RED, Color.BLUE, Color.GREEN};
+
+        int total = 0;
+        for (int count : counts) {
+            if (count < 0) {
+                throw new IllegalArgumentException(
+                        "Feedback counts cannot be negative.");
+            }
+            total += count;
+        }
+
+        if (total == 0) {
+            body(doc, "No feedback responses are available for the chart.");
+            return;
+        }
+
+        // Create a high-resolution chart image.
+        int width = 1000;
+        int height = 600;
+
+        BufferedImage chart = new BufferedImage(
+                width, height, BufferedImage.TYPE_INT_RGB);
+
+        Graphics2D g = chart.createGraphics();
+
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,
+                RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+
+        // White background.
+        g.setColor(Color.WHITE);
+        g.fillRect(0, 0, width, height);
+
+        // Chart title.
+        g.setColor(Color.BLACK);
+        g.setFont(new java.awt.Font(
+                "Serif", java.awt.Font.BOLD, 32));
+
+        String chartTitle = "Feedback Distribution";
+        int titleWidth = g.getFontMetrics().stringWidth(chartTitle);
+        g.drawString(chartTitle, (width - titleWidth) / 2, 50);
+
+        // Pie chart position and size.
+        int pieX = 65;
+        int pieY = 105;
+        int diameter = 400;
+
+        double startAngle = 90.0;
+        double cumulativeAngle = 0.0;
+
+        for (int i = 0; i < counts.length; i++) {
+            cumulativeAngle += 360.0 * counts[i] / total;
+
+            int start = (int) Math.round(startAngle);
+            int end = (int) Math.round(90.0 + cumulativeAngle);
+            int arc = end - start;
+
+            g.setColor(colors[i]);
+            g.fillArc(pieX, pieY, diameter, diameter, start, arc);
+
+            startAngle = 90.0 + cumulativeAngle;
+        }
+
+        // Draw the outer border.
+        g.setColor(Color.BLACK);
+        g.drawOval(pieX, pieY, diameter, diameter);
+
+        // Legend with category, count and percentage.
+        g.setFont(new java.awt.Font(
+                "SansSerif", java.awt.Font.PLAIN, 24));
+
+        int legendX = 520;
+        int legendY = 210;
+
+        for (int i = 0; i < counts.length; i++) {
+            int y = legendY + i * 65;
+
+            g.setColor(colors[i]);
+            g.fillRect(legendX, y, 30, 30);
+
+            g.setColor(Color.BLACK);
+            g.drawRect(legendX, y, 30, 30);
+
+            double percentage = 100.0 * counts[i] / total;
+
+            String legendText = String.format(
+                    java.util.Locale.US,
+                    "%s: %d (%.1f%%)",
+                    labels[i], counts[i], percentage);
+
+            g.drawString(legendText, legendX + 45, y + 24);
+        }
+
+        g.setFont(new java.awt.Font(
+                "SansSerif", java.awt.Font.BOLD, 22));
+        g.drawString("Total responses: " + total, legendX, 445);
+
+        g.dispose();
+
+        // Convert the chart to PNG and embed it in the PDF.
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        ImageIO.write(chart, "png", output);
+
+        Image pieChart = Image.getInstance(output.toByteArray());
         pieChart.scaleToFit(450, 300);
         pieChart.setAlignment(Element.ALIGN_CENTER);
+        pieChart.setSpacingBefore(10);
+        pieChart.setSpacingAfter(15);
 
         doc.add(pieChart);
-    }
 
-    // =====================================
-    // 15. CHALLENGES
-    // =====================================
-
-    private static void addChallenges(Document doc)
-            throws DocumentException {
-
-        addHeading(doc, "15. Challenges Encountered");
-
-        addParagraph(doc,
-                "During development, the team encountered technical "
-                + "and organizational challenges. These included "
-                + "understanding object-oriented relationships, "
-                + "integrating different system components, managing "
-                + "data and ensuring that the system meets the "
-                + "assignment requirements.");
-
-        addSubheading(doc, "1. Managing feedback data");
-
-        addParagraph(doc,
-                "The system needed to store multiple answers within "
-                + "a single feedback response. This was addressed "
-                + "by using an ArrayList<Answer> in the FeedbackResponse "
-                + "class. The addAnswer() method adds each answer "
-                + "to the list.");
-
-        addSubheading(doc, "2. Validating the feedback form");
-
-        addParagraph(doc,
-                "Students could submit the form without answering "
-                + "the multiple-choice question. To prevent this, "
-                + "the submitFeedback() method checks whether an "
-                + "answer has been selected. If not, the system "
-                + "displays a warning and stops the submission.");
-
-        addSubheading(doc, "3. Managing feedback sessions");
-
-        addParagraph(doc,
-                "The system needed to check whether a feedback "
-                + "session was open before processing a response. "
-                + "The isOpen() method checks the session status. "
-                + "If the session is closed, the system displays "
-                + "a message and stops the submission.");
-
-        addSubheading(doc,
-                "4. Preparing the form for the next submission");
-
-        addParagraph(doc,
-                "Previously entered answers needed to be cleared "
-                + "after submission. The system resets the rating "
-                + "boxes and multiple-choice box and clears the "
-                + "comment area.");
-    }
-
-    // =====================================
-    // 16. CONCLUSION
-    // =====================================
-
-    private static void addConclusion(Document doc)
-            throws DocumentException {
-
-        addHeading(doc, "16. Conclusion");
-
-        addParagraph(doc,
-                "The Anonymous Student Feedback System project "
-                + "provides an opportunity to apply object-oriented "
-                + "programming principles to a practical software "
-                + "development problem.");
-
-        addParagraph(doc,
-                "The final outcome and achieved functionality "
-                + "should be evaluated against the requirements "
-                + "specified in the project assignment.");
-    }
-
-    // =====================================
-    // 17. REFERENCES
-    // =====================================
-
-    private static void addReferences(Document doc)
-            throws DocumentException {
-
-        addHeading(doc, "17. References");
-
-        addParagraph(doc,
-                "1. EC2493 Object Oriented Programming - "
-                + "Semester Project Specification, 2026.");
-
-        addParagraph(doc, "2. OpenPDF documentation.");
-
-        addParagraph(doc, "3. Java documentation.");
+        Paragraph caption = new Paragraph(
+                "Figure 1: Feedback distribution", SMALL);
+        caption.setAlignment(Element.ALIGN_CENTER);
+        caption.setSpacingAfter(10);
+        doc.add(caption);
     }
 }
