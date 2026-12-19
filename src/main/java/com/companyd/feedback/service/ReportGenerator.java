@@ -373,12 +373,11 @@ public class ReportGenerator {
                     "File: Student_Feedback_Project_Report.pdf"
             );
 
-        } catch (Exception e) {
-
-            System.out.println("Error generating PDF:");
-            e.printStackTrace();
-
-        }
+      } catch (Exception e) {
+    System.out.println("Error generating PDF:");
+    e.printStackTrace();
+    throw new IllegalStateException("PDF generation failed", e);
+     }
     }
 
     private static void addHeading(
