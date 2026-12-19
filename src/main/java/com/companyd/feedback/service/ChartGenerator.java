@@ -1,65 +1,116 @@
-package com.companyd.feedback.service;
+package report;
 
-import org.jfree.chart.ChartFactory;
-import org.jfree.chart.JFreeChart;
-import org.jfree.chart.ChartUtils;
-import org.jfree.data.general.DefaultPieDataset;
-import org.jfree.data.category.DefaultCategoryDataset;
+import com.lowagie.text.*;
+import com.lowagie.text.pdf.*;
 
+import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 
 public class ChartGenerator {
 
-    public byte[] generateFeedbackPieChart() throws Exception {
+    public byte[] generateFeedbackPieChart()
+            throws Exception {
 
-        DefaultPieDataset<String> dataset =
-                new DefaultPieDataset<>();
-
-        dataset.setValue("Positive", 65);
-        dataset.setValue("Neutral", 25);
-        dataset.setValue("Negative", 10);
-
-        JFreeChart chart = ChartFactory.createPieChart(
-                "Student Feedback Overview",
-                dataset,
-                true,
-                true,
-                false
-        );
+        int positive = 65;
+        int neutral = 27;
+        int negative = 8;
 
         ByteArrayOutputStream output =
                 new ByteArrayOutputStream();
 
-        ChartUtils.writeChartAsPNG(
-                output, chart, 600, 400
+        Document doc = new Document(
+                new Rectangle(500, 350));
+
+        PdfWriter writer =
+                PdfWriter.getInstance(doc, output);
+
+        doc.open();
+
+        PdfContentByte canvas =
+                writer.getDirectContent();
+
+        Font titleFont = new Font(
+                Font.HELVETICA, 16, Font.BOLD);
+
+        ColumnText.showTextAligned(
+                canvas,
+                Element.ALIGN_CENTER,
+                new Phrase(
+                        "Student Feedback Overview",
+                        titleFont),
+                250, 325, 0
         );
 
-        return output.toByteArray();
-    }
+        int[] values = {
+                positive, neutral, negative
+        };
 
-    public byte[] generateFeedbackBarChart() throws Exception {
+        Color[] colors = {
+                Color.RED,
+                Color.BLUE,
+                Color.GREEN
+        };
 
-        DefaultCategoryDataset dataset =
-                new DefaultCategoryDataset();
+        String[] labels = {
+                "Positive",
+                "Neutral",
+                "Negative"
+        };
 
-        dataset.addValue(45, "Responses", "Question 1");
-        dataset.addValue(35, "Responses", "Question 2");
-        dataset.addValue(50, "Responses", "Question 3");
-        dataset.addValue(30, "Responses", "Question 4");
+        float x = 135;
+        float y = 75;
+        float diameter = 230;
 
-        JFreeChart chart = ChartFactory.createBarChart(
-                "Feedback by Question",
-                "Questions",
-                "Number of Responses",
-                dataset
-        );
+        float startAngle = 90;
 
-        ByteArrayOutputStream output =
-                new ByteArrayOutputStream();
+        for (int i = 0; i < values.length; i++) {
 
-        ChartUtils.writeChartAsPNG(
-                output, chart, 600, 400
-        );
+            float angle = values[i] * 3.6f;
+
+            canvas.setColorFill(colors[i]);
+
+            canvas.moveTo(
+                    x + diameter / 2,
+                    y + diameter / 2
+            );
+
+            canvas.arc(
+                    x,
+                    y,
+                    x + diameter,
+                    y + diameter,
+                    startAngle,
+                    -angle
+            );
+
+            canvas.closePathFill();
+
+            startAngle -= angle;
+        }
+
+        Font labelFont = new Font(
+                Font.HELVETICA, 10);
+
+        for (int i = 0; i < labels.length; i++) {
+
+            float legendX = 100 + i * 110;
+
+            canvas.setColorFill(colors[i]);
+
+            canvas.circle(legendX, 40, 5);
+            canvas.fill();
+
+            ColumnText.showTextAligned(
+                    canvas,
+                    Element.ALIGN_LEFT,
+                    new Phrase(labels[i], labelFont),
+                    legendX + 10,
+                    37,
+                    0
+            );
+        }
+
+        doc.close();
 
         return output.toByteArray();
     }
