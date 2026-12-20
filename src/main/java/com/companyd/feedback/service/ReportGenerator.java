@@ -48,8 +48,7 @@ public class ReportGenerator {
                 "Company: Company D",
                 "Project: Development of an Anonymous Student Feedback System",
                 "Faculty: Faculty of Engineering, SLIIT",
-                "Semester: 2026",
-                "Submission Date: 18 December 2026"
+                "Submission Date: 20th December 2026"
         }) {
             Paragraph p = new Paragraph(line, SUB);
             p.setAlignment(Element.ALIGN_CENTER);
@@ -259,17 +258,48 @@ public class ReportGenerator {
                 + "students not to enter personal details.");
 
         // 10. TESTING AND EVALUATION
-        section(doc, "10. Testing and Evaluation",
-                "Testing evaluates the correctness and reliability of the system. "
+        heading(doc, "10. Testing and Evaluation");
+
+        body(doc, "Testing is performed to evaluate the correctness and reliability "
+                + "of the developed system.\n\n"
                 + "The test documentation should include the test plan, test cases, "
-                + "expected results, actual results and code coverage information.\n\n"
-                + "Actual testing results: [Insert verified results].");
+                + "expected results, actual results and code coverage information.");
+
+        sub(doc, "Actual testing results");
+        table(doc, new String[]{
+                "Test Suite Class", "Package", "Primary Coverage Focus", "Result"
+        }, new String[][]{
+                {"AnalysisServiceTest", "...feedback.analysis",
+                        "Session & section analysis", "PASS"},
+                {"CommentAnalyzerTest", "...feedback.analysis",
+                        "Sentiment & keyword summary", "PASS"},
+                {"StatisticsTest", "...feedback.analysis",
+                        "Mean, median, mode, std. dev.", "PASS"},
+                {"DomainModelTest", "...feedback.model",
+                        "Entities, OOP rules, validation", "PASS"},
+                {"PasswordHasherTest", "...feedback.security",
+                        "Salted password hashing", "PASS"},
+                {"AccessCodeServiceTest", "...feedback.service",
+                        "Single-use code generation", "PASS"},
+                {"FeedbackServiceTest", "...feedback.service",
+                        "Anonymous intake & duplicates", "PASS"},
+                {"SessionServiceTest", "...feedback.service",
+                        "Scheduling & session closing", "PASS"},
+                {"ReportWorkflowTest", "...feedback.service",
+                        "Generation, approval, audit log", "PASS"},
+                {"EmailDeliveryServiceTest", "...feedback.service",
+                        "Approval gate, retries, status", "PASS"},
+                {"JsonObjectTest", "...feedback.web",
+                        "JSON serialization utility", "PASS"}
+        });
 
         // 11. TEAM ROLES AND RESPONSIBILITIES
         heading(doc, "11. Team Roles and Responsibilities");
 
         body(doc, "The project was developed through teamwork, with responsibilities "
                 + "distributed among group members according to their assigned tasks.");
+
+        sub(doc, "Group D1");
 
         table(doc, new String[]{"#", "ID", "Name", "Assigned task"}, new String[][]{
                 {"1", "EN25300312", "Pahasarani P.R.N.",
@@ -303,6 +333,80 @@ public class ReportGenerator {
                         + "the Group D1 UML section."}
         });
 
+        sub(doc, "Group D2");
+
+        table(doc, new String[]{"#", "ID", "Name", "Assigned task"},
+                new String[][]{
+                {"1", "EN25300307", "Sithum K.M.S.",
+                        "G12 Admin Panel (part 1): Manage modules, LICs "
+                        + "(with email), semesters and feedback sessions. "
+                        + "Enter enrolment counts, schedule opening and closing, "
+                        + "and close sessions manually. Classes: Administrator "
+                        + "(createSession, closeSession), Module, "
+                        + "FeedbackSession, SessionStatus."},
+
+                {"2", "EN25300145", "Dilshan M.P.",
+                        "G12 Admin Panel (part 2): Manage question sets "
+                        + "(add, edit, deactivate) and assign them to sessions "
+                        + "(manageQuestions). Provide access code batch "
+                        + "generation UI and QR codes. View email delivery "
+                        + "status and alerts (EmailDelivery)."},
+
+                {"3", "EN25300149", "Rathnayake R.M.S.N.",
+                        "G13 Analysis Engine (part 1): Implement "
+                        + "AnalysisStrategy for rating and multiple-choice "
+                        + "questions. QuestionStatistics: count, mean, median, "
+                        + "mode, standard deviation and distribution. "
+                        + "AnalysisResult: section and overall scores, "
+                        + "response rate."},
+
+                {"4", "EN25300153", "Umanga S.A.S.",
+                        "G13 Analysis Engine (part 2): FeedbackAnalysisService "
+                        + "runs strategies for a session. Analyse comments "
+                        + "using a word list, keyword frequency and "
+                        + "positive/negative/neutral tagging (commentSummary). "
+                        + "Identify the top 3 strengths and improvements; "
+                        + "apply a minimum-response threshold."},
+
+                {"5", "EN25300306", "Nethumina A.A.S.",
+                        "G22 Report Generation (part 1): ReportGenerator "
+                        + "interface and PdfReportGenerator. Cover, summary, "
+                        + "tables, comments appendix and methodology note. "
+                        + "Optional HTML exporter."},
+
+                {"6", "EN25300162", "Pathirana M.P.J.N.",
+                        "G22 Report Generation (part 2): At least two "
+                        + "JFreeChart charts. Report class: filePath, report "
+                        + "file naming and drive storage. Report layout "
+                        + "and design."},
+
+                {"7", "EN25300033", "Bandara H.M.M.N.",
+                        "G23 Approval and Security (part 1): StaffUser login, "
+                        + "roles and salted password hashing. Dean review "
+                        + "portal: report list, approval checkbox and rejection "
+                        + "comment (approveReport, rejectReport). "
+                        + "AuthenticationException."},
+
+                {"8", "EN25300042", "Nayanananda W.M.P.K.",
+                        "G23 Approval and Security (part 2): ReportStatus flow "
+                        + "(submitForApproval, approve, reject) and Approval "
+                        + "class. AuditLogEntry without student data. "
+                        + "Rejected reports return to Administrator; LIC "
+                        + "read-only access; ReportNotApprovedException."},
+
+                {"9", "EN25300159", "Tharana M.N.",
+                        "G46 Email and QA (part 1): NotificationService and "
+                        + "EmailNotificationService (Jakarta Mail, Mailtrap), "
+                        + "retries. EmailDelivery and DeliveryStatus "
+                        + "(SENT, FAILED, RETRYING), EmailDeliveryException. "
+                        + "Send only after approval."},
+
+                {"10", "EN25300139", "Munasinghe R.S.",
+                        "G46 Email and QA (part 2): Test plan and test document, "
+                        + "integration tests. Sample data script (30+ responses). "
+                        + "Demo video and user manual compilation."}
+        });
+
         // 12. DEVELOPMENT PROCESS
         section(doc, "12. Development Process",
                 "The development process involved requirements analysis, system "
@@ -315,6 +419,7 @@ public class ReportGenerator {
 
         // 13. FEEDBACK ANALYSIS
         heading(doc, "13. Feedback Analysis");
+
         body(doc, "The pie chart below illustrates the distribution of feedback "
                 + "by response category. The displayed counts are example data, "
                 + "not verified student feedback results.");
@@ -402,6 +507,11 @@ public class ReportGenerator {
         t.setSpacingAfter(10);
         t.setHeaderRows(1);
 
+        // Give the task description more space in the team tables.
+        if (headers.length == 4 && headers[3].equals("Assigned task")) {
+            t.setWidths(new float[]{0.5f, 1.3f, 1.6f, 3.6f});
+        }
+
         for (String h : headers) {
             PdfPCell c = new PdfPCell(new Phrase(h, SUB));
             c.setBackgroundColor(Color.LIGHT_GRAY);
@@ -420,7 +530,7 @@ public class ReportGenerator {
         doc.add(t);
     }
 
-    // PIE CHART: create the image in memory and embed it in the PDF.
+    // Create the pie chart in memory and embed it in the PDF.
     private static void addPieChart(Document doc) throws Exception {
 
         // Example values only. Replace with verified feedback counts.
@@ -442,7 +552,6 @@ public class ReportGenerator {
             return;
         }
 
-        // Create a high-resolution chart image.
         int width = 1000;
         int height = 600;
 
@@ -539,7 +648,7 @@ public class ReportGenerator {
         doc.add(pieChart);
 
         Paragraph caption = new Paragraph(
-                "Figure 1: Feedback distribution", SMALL);
+                "Figure 1: Feedback distribution (example data)", SMALL);
         caption.setAlignment(Element.ALIGN_CENTER);
         caption.setSpacingAfter(10);
         doc.add(caption);
